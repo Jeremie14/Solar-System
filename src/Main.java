@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import view.Parameters;
-import view.SunDisplay;
-import view.MercuryDisplay;
 
 
 public class Main {
@@ -18,11 +16,6 @@ public class Main {
         Parameters parameter = new Parameters();
         window.add(parameter, BorderLayout.WEST);
 
-        /*SunDisplay sun = new SunDisplay();
-        window.add(sun);
-
-        MercuryDisplay mercury = new MercuryDisplay();
-        window.add(mercury);*/
 
 
         window.setVisible(true);

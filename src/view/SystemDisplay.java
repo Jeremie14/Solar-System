@@ -3,9 +3,10 @@ package view;
 import domain.Controleur;
 import domain.Planet;
 
+import javax.swing.*;
 import java.awt.Graphics;
 
-public class SystemDisplay {
+public class SystemDisplay extends JPanel {
 
     private Controleur controleur;
 
@@ -17,15 +18,17 @@ public class SystemDisplay {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        for (Planet planet : Controleur.getPlanets()) {
+        for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
 
-            g.setColor(planet.getColor());
+            g.setColor(controleur.getColor(i));
 
-            int x = (int) planet.getX();
-            int y = (int) planet.getY();
-            int size = (int) planet.getRadius();
+            int x = (int) controleur.getDistanceX(i);
+            int y = (int) controleur.getDistanceY(i);
 
-            g.fillOval(x, y, size, size);
+            int sizeX = (int) controleur.getRadiusX(i);
+            int sizeY = (int) controleur.getRadiusY(i);
+
+            g.fillOval(x, y, sizeX, sizeY);
         }
     }
 }

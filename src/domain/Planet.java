@@ -12,18 +12,20 @@ public class Planet {
     private double radiusInY;
     private double orbitalSpeed;
     private double revolutionaryTime;
-    private double distanceFromSun;
+    private double distanceFromSunX;
+    private double distanceFromSunY;
     private Color color;
 
     public Planet(String name, double radiusInX, double radiusInY, double orbitalSpeed,
-                  double revolutionaryTime, double distanceFromSun, Color color )
+                  double revolutionaryTime, double distanceFromSunX, double distanceFromSunY, Color color )
     {
         this.name = name;
         this.radiusInX = radiusInX;
         this.radiusInY = radiusInY;
         this.orbitalSpeed = orbitalSpeed;
         this.revolutionaryTime = revolutionaryTime;
-        this.distanceFromSun = distanceFromSun;
+        this.distanceFromSunX = distanceFromSunX;
+        this.distanceFromSunY = distanceFromSunY;
         this.color = color;
     }
 
@@ -47,8 +49,12 @@ public class Planet {
         return revolutionaryTime;
     }
 
-    public double getDistanceFromSun(){
-        return distanceFromSun;
+    public double getDistanceFromSunX(){
+        return distanceFromSunX;
+    }
+
+    public double getDistanceFromSunY(){
+        return distanceFromSunY;
     }
 
     public Color getColor(){

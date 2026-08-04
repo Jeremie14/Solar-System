@@ -42,4 +42,6 @@ public class Controleur {
     public int getNumberOfPlanets() {
         return solarSystem.getPlanets().size();
     }
+
+    public String getName(int index){return solarSystem.getPlanets().get(index).getName();}
 }

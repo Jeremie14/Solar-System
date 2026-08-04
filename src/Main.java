@@ -16,7 +16,6 @@ public class Main {
 
         window.setSize(800, 600);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        window.getContentPane().setBackground(Color.BLACK);
 
         /*Parameters parameter = new Parameters();
         window.add(parameter, BorderLayout.WEST);*/
@@ -27,5 +26,6 @@ public class Main {
 
 
         window.setVisible(true);
+
     }
 }

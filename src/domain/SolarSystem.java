@@ -26,45 +26,45 @@ public class SolarSystem {
 
         planets.add(new Planet(
                 "Mercury",
-                2.44,
-                2.44,
+                24.4,
+                24.4,
                 4.091,
                 88.0,
-                19.35,
-                18.95,
+                0.774,
+                0.769,
                 Color.GRAY
         ));
 
         planets.add(new Planet(
                 "Venus",
-                6.05,
-                6.05,
+                60.5,
+                60.5,
                 1.600,
                 225.0,
-                36.15,
-                36.15,
+                1.449,
+                1.449,
                 Color.ORANGE
         ));
 
         planets.add(new Planet(
                 "Earth",
-                6.38,
-                6.36,
+                63.8,
+                63.6,
                 0.986,
                 365.25,
-                50.0,
-                49.95,
+                2.00,
+                2.00,
                 Color.BLUE
         ));
 
         planets.add(new Planet(
                 "Mars",
-                3.40,
-                3.38,
+                34.0,
+                33.8,
                 0.524,
                 687.0,
-                76.15,
-                75.80,
+                3.048,
+                3.041,
                 Color.RED
         ));
 
@@ -74,8 +74,8 @@ public class SolarSystem {
                 66.85,
                 0.083,
                 4333.0,
-                260.15,
-                259.85,
+                10.404,
+                10.393,
                 new Color(210, 180, 140)
         ));
 
@@ -85,8 +85,8 @@ public class SolarSystem {
                 54.36,
                 0.033,
                 10759.0,
-                477.60,
-                476.20,
+                19.166,
+                19.146,
                 Color.YELLOW
         ));
 
@@ -96,8 +96,8 @@ public class SolarSystem {
                 24.97,
                 0.012,
                 30687.0,
-                960.90,
-                959.85,
+                38.338,
+                38.383,
                 Color.CYAN
         ));
 
@@ -107,8 +107,8 @@ public class SolarSystem {
                 24.34,
                 0.006,
                 60190.0,
-                1505.35,
-                1505.30,
+                60.099,
+                60.091,
                 new Color(0, 0, 180)
         ));
     }

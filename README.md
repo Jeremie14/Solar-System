@@ -1,4 +1,4 @@
-Indicator in progress:
+Indicators in progress:
 1. Orbital progress of each planet -> Ex: Earth orbit progress: 42%
 2. Angle of the planet from the sun
 3. Distance traveled by each planet

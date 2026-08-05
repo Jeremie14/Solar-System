@@ -31,7 +31,7 @@ public class SolarSystem {
                 4.091,
                 88.0,
                 40.0,
-                40.0,
+                38.0,
                 Color.GRAY
         ));
 
@@ -42,7 +42,7 @@ public class SolarSystem {
                 1.600,
                 225.0,
                 65.0,
-                65.0,
+                64.0,
                 Color.ORANGE
         ));
 
@@ -53,7 +53,7 @@ public class SolarSystem {
                 0.986,
                 365.25,
                 90.0,
-                90.0,
+                89.0,
                 Color.BLUE
         ));
 
@@ -64,7 +64,7 @@ public class SolarSystem {
                 0.524,
                 687.0,
                 120.0,
-                120.0,
+                117.0,
                 Color.RED
         ));
 
@@ -75,7 +75,7 @@ public class SolarSystem {
                 0.083,
                 4333.0,
                 200.0,
-                200.0,
+                195.0,
                 new Color(210, 180, 140)
         ));
 
@@ -86,7 +86,7 @@ public class SolarSystem {
                 0.033,
                 10759.0,
                 280.0,
-                280.0,
+                270.0,
                 Color.YELLOW
         ));
 
@@ -97,7 +97,7 @@ public class SolarSystem {
                 0.012,
                 30687.0,
                 360.0,
-                360.0,
+                355.0,
                 Color.CYAN
         ));
 
@@ -108,7 +108,7 @@ public class SolarSystem {
                 0.006,
                 60190.0,
                 430.0,
-                430.0,
+                424.0,
                 new Color(0, 0, 180)
         ));
     }

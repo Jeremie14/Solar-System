@@ -17,11 +17,13 @@ public class Main {
         window.setSize(800, 600);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        /*Parameters parameter = new Parameters();
-        window.add(parameter, BorderLayout.WEST);*/
+        Parameters parameter = new Parameters();
+        window.add(parameter, BorderLayout.WEST);
 
         SystemDisplay systemDisplay = new SystemDisplay(controleur);
         window.add(systemDisplay, BorderLayout.CENTER);
+
+
 
 
 

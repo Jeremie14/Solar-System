@@ -58,7 +58,7 @@ public class Parameters extends JPanel{
         buttonPanel.add(stopButton);
         buttonPanel.add(restartButton);
         buttonPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        buttonPanel.setPreferredSize(new Dimension(60, 20));
+        buttonPanel.setPreferredSize(new Dimension(40, 10));
         add(buttonPanel);
 
         JRadioButton mercury = new JRadioButton("Mercury");
@@ -81,6 +81,9 @@ public class Parameters extends JPanel{
         group.add(neptune);
 
         for (JRadioButton rb : new JRadioButton[]{mercury, venus, earth, mars, jupiter, saturn, uranus, neptune}) {
+            if (rb == mercury){
+                rb.setAlignmentX(Component.LEFT_ALIGNMENT);
+            }
             rb.setAlignmentX(Component.CENTER_ALIGNMENT);
             add(rb);
         }

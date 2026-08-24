@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
+import static java.io.File.separator;
+
 public class Parameters extends JPanel{
 
     private int startX;
@@ -20,15 +22,20 @@ public class Parameters extends JPanel{
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(title);
 
+        JSeparator separator1 = new JSeparator();
+        separator1.setPreferredSize(new Dimension(200, 2));
+        separator1.setBackground(Color.BLACK);
+        add(separator1);
+
         JLabel timerW = new JLabel("Time passed: ");
-        timerW.setAlignmentX(Component.CENTER_ALIGNMENT);
+        timerW.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(timerW);
 
         JTextField areaTime = new JTextField();
         areaTime.setEnabled(false);
         areaTime.setHorizontalAlignment(JTextField.CENTER);
-        areaTime.setPreferredSize(new Dimension(60, 20));
-        areaTime.setMaximumSize(new Dimension(60, 20));
+        areaTime.setPreferredSize(new Dimension(80, 20));
+        areaTime.setMaximumSize(new Dimension(80, 20));
         areaTime.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(areaTime);
 
@@ -50,16 +57,23 @@ public class Parameters extends JPanel{
         add(factor);
 
         JButton startButton = new JButton("Start");
+        startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         JButton stopButton = new JButton("Stop");
+        stopButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         JButton restartButton = new JButton("Restart");
+        restartButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JPanel buttonPanel = new JPanel();
+        add(startButton);
+        add(stopButton);
+        add(restartButton);
+
+        /*JPanel buttonPanel = new JPanel();
         buttonPanel.add(startButton);
         buttonPanel.add(stopButton);
         buttonPanel.add(restartButton);
         buttonPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         buttonPanel.setPreferredSize(new Dimension(40, 10));
-        add(buttonPanel);
+        add(buttonPanel);*/
 
         JRadioButton mercury = new JRadioButton("Mercury");
         JRadioButton venus = new JRadioButton("Venus");
@@ -81,16 +95,17 @@ public class Parameters extends JPanel{
         group.add(neptune);
 
         for (JRadioButton rb : new JRadioButton[]{mercury, venus, earth, mars, jupiter, saturn, uranus, neptune}) {
-            if (rb == mercury){
-                rb.setAlignmentX(Component.LEFT_ALIGNMENT);
-            }
             rb.setAlignmentX(Component.CENTER_ALIGNMENT);
             add(rb);
         }
 
+        //add(separator2);
+
         JLabel planetInformation = new JLabel("Planet information:");
         planetInformation.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(planetInformation);
+
+        //add(separator3);
 
         JLabel selectedPlanet = new JLabel("Selected planet: ");
         selectedPlanet.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -146,6 +161,17 @@ public class Parameters extends JPanel{
         orbitalSpeedText.setMaximumSize(new Dimension(60, 20));
         orbitalSpeedText.setAlignmentX(Component.CENTER_ALIGNMENT);
         add(orbitalSpeedText);
+
+        JLabel percentage = new JLabel("Orbit completed at: ");
+        percentage.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(percentage);
+        JTextField percentageText = new JTextField();
+        percentageText.setEnabled(false);
+        percentageText.setHorizontalAlignment(JTextField.CENTER);
+        percentageText.setPreferredSize(new Dimension(60, 20));
+        percentageText.setMaximumSize(new Dimension(60, 20));
+        percentageText.setAlignmentX(Component.CENTER_ALIGNMENT);
+        add(percentageText);
 
         JLabel nbOrbits = new JLabel("Nb orbits completed: ");
         nbOrbits.setAlignmentX(Component.CENTER_ALIGNMENT);

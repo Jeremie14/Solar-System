@@ -2,14 +2,17 @@ package domain;
 
 import domain.Planet;
 import domain.SolarSystem;
+import domain.Simulator;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
+import java.util.Timer;
 
 public class Controleur {
 
     private SolarSystem solarSystem;
+    private Simulator simulator;
 
     public Controleur() {
         solarSystem = new SolarSystem();
@@ -44,4 +47,8 @@ public class Controleur {
     }
 
     public String getName(int index){return solarSystem.getPlanets().get(index).getName();}
+    
+    public Timer getTimer(){
+        return simulator.timerSimulation();
+    }
 }

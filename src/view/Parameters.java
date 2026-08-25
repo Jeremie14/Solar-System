@@ -34,13 +34,14 @@ public class Parameters extends JPanel{
         JTextField areaTime = new JTextField();
         areaTime.setEnabled(false);
         areaTime.setHorizontalAlignment(JTextField.CENTER);
-        areaTime.setPreferredSize(new Dimension(80, 20));
-        areaTime.setMaximumSize(new Dimension(80, 20));
+        areaTime.setPreferredSize(new Dimension(160, 20));
+        areaTime.setMaximumSize(new Dimension(120, 20));
         areaTime.setAlignmentX(Component.CENTER_ALIGNMENT);
+        areaTime.addActionListener(e->{});
         add(areaTime);
 
         JLabel speed = new JLabel("Acceleration: ");
-        speed.setAlignmentX(Component.CENTER_ALIGNMENT);
+        speed.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(speed);
 
         Integer[] choices = {1, 2, 3, 4, 5};
@@ -99,16 +100,23 @@ public class Parameters extends JPanel{
             add(rb);
         }
 
-        //add(separator2);
+        JSeparator separator2 = new JSeparator();
+        separator2.setPreferredSize(new Dimension(200, 2));
+        separator2.setBackground(Color.BLACK);
+        add(separator2);
 
         JLabel planetInformation = new JLabel("Planet information:");
         planetInformation.setAlignmentX(Component.CENTER_ALIGNMENT);
+        planetInformation.setFont(new Font("Arial", Font.BOLD, 14));
         add(planetInformation);
 
-        //add(separator3);
+        JSeparator separator3 = new JSeparator();
+        separator3.setPreferredSize(new Dimension(200, 2));
+        separator3.setBackground(Color.BLACK);
+        add(separator3);
 
         JLabel selectedPlanet = new JLabel("Selected planet: ");
-        selectedPlanet.setAlignmentX(Component.CENTER_ALIGNMENT);
+        selectedPlanet.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(selectedPlanet);
         JTextField selectedPlanetText = new JTextField();
         selectedPlanetText.setEnabled(false);
@@ -119,7 +127,7 @@ public class Parameters extends JPanel{
         add(selectedPlanetText);
 
         JLabel radius = new JLabel("Radius: ");
-        radius.setAlignmentX(Component.CENTER_ALIGNMENT);
+        radius.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(radius);
         JTextField radiusText = new JTextField();
         radiusText.setEnabled(false);
@@ -130,7 +138,7 @@ public class Parameters extends JPanel{
         add(radiusText);
 
         JLabel distance = new JLabel("Distance from the sun: ");
-        distance.setAlignmentX(Component.CENTER_ALIGNMENT);
+        distance.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(distance);
         JTextField distanceText = new JTextField();
         distanceText.setEnabled(false);
@@ -141,7 +149,7 @@ public class Parameters extends JPanel{
         add(distanceText);
 
         JLabel orbitalPeriod = new JLabel("Orbital period: ");
-        orbitalPeriod.setAlignmentX(Component.CENTER_ALIGNMENT);
+        orbitalPeriod.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(orbitalPeriod);
         JTextField orbitalPeriodText = new JTextField();
         orbitalPeriodText.setEnabled(false);
@@ -152,7 +160,7 @@ public class Parameters extends JPanel{
         add(orbitalPeriodText);
 
         JLabel orbitalSpeed = new JLabel("Orbital speed: ");
-        orbitalSpeed.setAlignmentX(Component.CENTER_ALIGNMENT);
+        orbitalSpeed.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(orbitalSpeed);
         JTextField orbitalSpeedText = new JTextField();
         orbitalSpeedText.setEnabled(false);
@@ -163,7 +171,7 @@ public class Parameters extends JPanel{
         add(orbitalSpeedText);
 
         JLabel percentage = new JLabel("Orbit completed at: ");
-        percentage.setAlignmentX(Component.CENTER_ALIGNMENT);
+        percentage.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(percentage);
         JTextField percentageText = new JTextField();
         percentageText.setEnabled(false);
@@ -174,7 +182,7 @@ public class Parameters extends JPanel{
         add(percentageText);
 
         JLabel nbOrbits = new JLabel("Nb orbits completed: ");
-        nbOrbits.setAlignmentX(Component.CENTER_ALIGNMENT);
+        nbOrbits.setAlignmentX(Component.RIGHT_ALIGNMENT);
         add(nbOrbits);
         JTextField nbOrbitsText = new JTextField();
         nbOrbitsText.setEnabled(false);

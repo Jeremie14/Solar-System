@@ -6,7 +6,7 @@ public class Simulator {
     Timer timer = new Timer();
     public Simulator(){}
 
-    public double timerSimulation(){
+    public Timer timerSimulation(){
         return timer;
     }
 }

@@ -7,6 +7,8 @@ import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
 import java.awt.event.*;
 
+import domain.Controleur;
+
 public class Parameters extends JPanel {
 
 
@@ -57,8 +59,10 @@ public class Parameters extends JPanel {
 
     private int currentRow = 0;
 
-    public Parameters() {
+    private final Controleur controleur;
 
+    public Parameters(Controleur controleur) {
+        this.controleur = controleur;
         setBackground(PANEL_BACKGROUND);
         setPreferredSize(new Dimension(260, 800));
         setMinimumSize(new Dimension(200, 0));
@@ -99,11 +103,13 @@ public class Parameters extends JPanel {
         Integer[] choices = {1, 2, 3, 4, 5};
 
         JComboBox<Integer> factor = createComboBox(choices);
+        factor.setSelectedItem(controleur.getAcceleration());
 
         factor.addActionListener(e -> {
-
-            Integer selected =
-                    (Integer) factor.getSelectedItem();
+            Integer selected = (Integer) factor.getSelectedItem();
+            if (selected != null) {
+                controleur.setAcceleration(selected);
+            }
         });
 
         addRow(speed, 0, 4);
@@ -115,18 +121,27 @@ public class Parameters extends JPanel {
                 PRIMARY_BUTTON,
                 PRIMARY_HOVER
         );
+        startButton.addActionListener(e -> {
+            controleur.startSimulation();
+        });
 
         JButton stopButton = createButton(
                 "Stop",
                 SECONDARY_BUTTON,
                 SECONDARY_HOVER
         );
+        stopButton.addActionListener(e -> {
+            controleur.stopSimulation();
+        });
 
         JButton restartButton = createButton(
                 "Restart",
                 SECONDARY_BUTTON,
                 SECONDARY_HOVER
         );
+        restartButton.addActionListener(e -> {
+            controleur.restartSimulation();
+        });
 
         JPanel buttonPanel = new JPanel(
                 new GridLayout(1, 3, 4, 0)
@@ -429,6 +444,35 @@ public class Parameters extends JPanel {
                 arrowButton.setOpaque(true);
 
                 return arrowButton;
+            }
+
+            @Override
+            public void paintCurrentValueBackground(Graphics g,
+                                                    Rectangle bounds, boolean hasFocus) {
+                g.setColor(FIELD_BACKGROUND);
+                g.fillRect(bounds.x, bounds.y, bounds.width, bounds.height);
+            }
+
+            @Override
+            public void paintCurrentValue(Graphics g,
+                                          Rectangle bounds, boolean hasFocus) {
+                Graphics copy = g.create();
+                try {
+                    copy.clipRect(bounds.x, bounds.y, bounds.width, bounds.height);
+                    copy.setFont(comboBox.getFont());
+                    copy.setColor(PRIMARY_TEXT);
+                    Object selected = comboBox.getSelectedItem();
+                    if (selected != null) {
+                        String text = selected.toString();
+                        FontMetrics fm = copy.getFontMetrics();
+                        int x = bounds.x + (bounds.width - fm.stringWidth(text)) / 2;
+                        int y = bounds.y + (bounds.height - fm.getHeight()) / 2
+                                + fm.getAscent();
+                        copy.drawString(text, x, y);
+                    }
+                } finally {
+                    copy.dispose();
+                }
             }
         });
 

@@ -23,7 +23,7 @@ public class Main {
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             window.setLayout(new BorderLayout());
 
-            Parameters parameter = new Parameters();
+            Parameters parameter = new Parameters(controleur);
             SystemDisplay systemDisplay = new SystemDisplay(controleur);
             SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay);
 
@@ -73,7 +73,6 @@ public class Main {
             window.setLocationRelativeTo(null);
             window.setVisible(true);
 
-            controleur.startSimulation();
             simulationTimer.start();
         });
     }

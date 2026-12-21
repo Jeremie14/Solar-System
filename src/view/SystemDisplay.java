@@ -62,7 +62,7 @@ public class SystemDisplay extends JPanel {
             double c = controleur.getFocalOffset(i) * scale;
 
             // The Sun is located at the right focus
-            double orbitCenterX = centerX - c;
+            double orbitCenterX = centerX + c;
             double orbitCenterY = centerY;
 
             double x = orbitCenterX - a;
@@ -73,7 +73,10 @@ public class SystemDisplay extends JPanel {
         }
     }
 
-    private void drawPlanets(Graphics2D g2, double centerX, double centerY, double scale) {
+    private void drawPlanets(Graphics2D g2,
+                             double centerX,
+                             double centerY,
+                             double scale) {
 
         for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
 
@@ -87,17 +90,13 @@ public class SystemDisplay extends JPanel {
             double planetX = centerX + position.x() * scale;
             double planetY = centerY - position.y() * scale;
 
-            if (controleur.hasOrbit(i)) {
-
-                double a = controleur.getSemiMajorAxis(i) * scale;
-                double c = controleur.getFocalOffset(i) * scale;
-
-                // Initial position on the right side of the orbit
-                planetX = centerX - c + a;
-            }
             double x = planetX - sizeX / 2.0;
             double y = planetY - sizeY / 2.0;
-            Ellipse2D.Double planet = new Ellipse2D.Double(x, y, sizeX, sizeY);
+
+            Ellipse2D.Double planet = new Ellipse2D.Double(
+                    x, y, sizeX, sizeY
+            );
+
             g2.fill(planet);
         }
     }

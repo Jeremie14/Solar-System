@@ -1,17 +1,21 @@
 package view;
 
 import domain.Controleur;
-import domain.Planet;
 
 import javax.swing.*;
 import java.awt.*;
-import java.awt.Graphics;
+import java.awt.geom.Ellipse2D;
 
 public class SystemDisplay extends JPanel {
 
-    private Controleur controleur;
+    private final Controleur controleur;
 
-    public SystemDisplay(Controleur controleur){
+    private static final Color ORBIT_COLOR =
+            new Color(65, 65, 65);
+
+    private static final double MARGIN = 25.0;
+
+    public SystemDisplay(Controleur controleur) {
         this.controleur = controleur;
         setBackground(Color.BLACK);
     }
@@ -20,31 +24,106 @@ public class SystemDisplay extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
 
-        int centerX = getWidth() / 2;
-        int centerY = getHeight() / 2;
+        Graphics2D g2 = (Graphics2D) g.create();
+
+        g2.setRenderingHint(
+                RenderingHints.KEY_ANTIALIASING,
+                RenderingHints.VALUE_ANTIALIAS_ON
+        );
+
+        double centerX = getWidth() / 2.0;
+        double centerY = getHeight() / 2.0;
+
+        double scale = calculateScale();
+
+        // Draw the orbital trajectories first
+        drawOrbits(g2, centerX, centerY, scale);
+
+        // Draw the celestial bodies above the orbits
+        drawPlanets(g2, centerX, centerY, scale);
+
+        g2.dispose();
+    }
+
+    private void drawOrbits(Graphics2D g2, double centerX, double centerY, double scale) {
+
+        g2.setColor(ORBIT_COLOR);
+        g2.setStroke(new BasicStroke(1.0f));
 
         for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
 
-            g.setColor(controleur.getColor(i));
-
-            int sizeX = (int) controleur.getRadiusX(i);
-            int sizeY = (int) controleur.getRadiusY(i);
-
-            int x;
-            int y;
-
-            if ("Sun".equals(controleur.getName(i))) {
-                x = centerX - sizeX / 2;
-                y = centerY - sizeY / 2;
+            if (!controleur.hasOrbit(i)) {
+                continue;
             }
 
-            else {
-                x = centerX + (int) controleur.getDistanceX(i) - sizeX / 2;
-                y = centerY - sizeY / 2;
-                //y = centerY + (int) controleur.getDistanceY(i) - sizeY / 2;
-            }
+            double a = controleur.getSemiMajorAxis(i) * scale;
+            double b = controleur.getSemiMinorAxis(i) * scale;
+            double c = controleur.getFocalOffset(i) * scale;
 
-            g.fillOval(x, y, sizeX, sizeY);
+            // The Sun is located at the right focus
+            double orbitCenterX = centerX - c;
+            double orbitCenterY = centerY;
+
+            double x = orbitCenterX - a;
+            double y = orbitCenterY - b;
+
+            Ellipse2D.Double orbit = new Ellipse2D.Double(x, y, 2 * a, 2 * b);
+            g2.draw(orbit);
         }
+    }
+
+    private void drawPlanets(Graphics2D g2, double centerX, double centerY, double scale) {
+
+        for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
+
+            g2.setColor(controleur.getColor(i));
+
+            double sizeX = controleur.getRadiusX(i);
+            double sizeY = controleur.getRadiusY(i);
+
+            double planetX = centerX;
+            double planetY = centerY;
+
+            if (controleur.hasOrbit(i)) {
+
+                double a = controleur.getSemiMajorAxis(i) * scale;
+                double c = controleur.getFocalOffset(i) * scale;
+
+                // Initial position on the right side of the orbit
+                planetX = centerX - c + a;
+            }
+            double x = planetX - sizeX / 2.0;
+            double y = planetY - sizeY / 2.0;
+            Ellipse2D.Double planet = new Ellipse2D.Double(x, y, sizeX, sizeY);
+            g2.fill(planet);
+        }
+    }
+
+    private double calculateScale() {
+
+        double maxExtent = 0.0;
+
+        for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
+            if (controleur.hasOrbit(i)) {
+
+                double a = controleur.getSemiMajorAxis(i);
+                double c = controleur.getFocalOffset(i);
+
+                maxExtent = Math.max(maxExtent, a + c);
+            }
+        }
+
+        if (maxExtent == 0.0) {
+            return 1.0;
+        }
+
+        double availableWidth = getWidth() / 2.0 - MARGIN;
+        double availableHeight = getHeight() / 2.0 - MARGIN;
+
+        double scaleX = availableWidth / maxExtent;
+        double scaleY = availableHeight / maxExtent;
+
+        return Math.max(0.0, Math.min(1.0, Math.min(scaleX, scaleY))
+        );
     }
 }

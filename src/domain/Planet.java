@@ -1,64 +1,49 @@
 package domain;
 
-import javax.swing.*;
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
+import java.awt.Color;
 
 public class Planet {
 
-    private String name;
-    private double radiusInX;
-    private double radiusInY;
-    private double orbitalSpeed;
-    private double revolutionaryTime;
-    private double distanceFromSunX;
-    private double distanceFromSunY;
-    private Color color;
+    private final String name;
+    private final double radiusX;
+    private final double radiusY;
+    private final Orbit orbit;
+    private final Color color;
 
-    public Planet(String name, double radiusInX, double radiusInY, double orbitalSpeed,
-                  double revolutionaryTime, double distanceFromSunX, double distanceFromSunY, Color color )
-    {
+    public Planet(String name,
+                  double radiusX,
+                  double radiusY,
+                  Orbit orbit,
+                  Color color) {
+
         this.name = name;
-        this.radiusInX = radiusInX;
-        this.radiusInY = radiusInY;
-        this.orbitalSpeed = orbitalSpeed;
-        this.revolutionaryTime = revolutionaryTime;
-        this.distanceFromSunX = distanceFromSunX;
-        this.distanceFromSunY = distanceFromSunY;
+        this.radiusX = radiusX;
+        this.radiusY = radiusY;
+        this.orbit = orbit;
         this.color = color;
     }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
 
-    public double getRadiusX(){
-        return radiusInX;
+    public double getRadiusX() {
+        return radiusX;
     }
 
-    public double getRadiusY(){
-        return radiusInY;
+    public double getRadiusY() {
+        return radiusY;
     }
 
-    public double getOrbitalSpeed(){
-        return orbitalSpeed;
+    public Orbit getOrbit() {
+        return orbit;
     }
 
-    public double getRevolutionaryTime(){
-        return revolutionaryTime;
-    }
-
-    public double getDistanceFromSunX(){
-        return distanceFromSunX;
-    }
-
-    public double getDistanceFromSunY(){
-        return distanceFromSunY;
-    }
-
-    public Color getColor(){
+    public Color getColor() {
         return color;
     }
 
+    public boolean hasOrbit() {
+        return orbit != null;
+    }
 }

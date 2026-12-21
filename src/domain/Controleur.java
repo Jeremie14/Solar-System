@@ -22,14 +22,6 @@ public class Controleur {
         return solarSystem.getPlanets();
     }
 
-    public double getDistanceX(int index) {
-        return solarSystem.getPlanets().get(index).getDistanceFromSunX();
-    }
-
-    public double getDistanceY(int index) {
-        return solarSystem.getPlanets().get(index).getDistanceFromSunY();
-    }
-
     public double getRadiusX(int index) {
         return solarSystem.getPlanets().get(index).getRadiusX();
     }
@@ -50,5 +42,24 @@ public class Controleur {
     
     public Timer getTimer(){
         return simulator.timerSimulation();
+    }
+
+    public boolean hasOrbit(int index) {
+        return solarSystem.getPlanets().get(index).hasOrbit();
+    }
+
+    public double getSemiMajorAxis(int index) {
+        return solarSystem.getPlanets().get(index)
+                .getOrbit().getSemiMajorAxis();
+    }
+
+    public double getSemiMinorAxis(int index) {
+        return solarSystem.getPlanets().get(index)
+                .getOrbit().getSemiMinorAxis();
+    }
+
+    public double getFocalOffset(int index) {
+        return solarSystem.getPlanets().get(index)
+                .getOrbit().getFocalOffset();
     }
 }

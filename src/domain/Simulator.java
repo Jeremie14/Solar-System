@@ -8,6 +8,9 @@ public class Simulator {
     private int acceleration = 1;
     private boolean running = false;
 
+    private static final int MIN_ACCELERATION = 1;
+    private static final int MAX_ACCELERATION = 100;
+
     public Simulator(){}
 
 
@@ -33,10 +36,9 @@ public class Simulator {
 
     public void setAcceleration(int acceleration) {
 
-        if (acceleration < 1 || acceleration > 5) {
-            throw new IllegalArgumentException(
-                    "Acceleration must be between 1 and 5"
-            );
+        if (acceleration < MIN_ACCELERATION || acceleration > MAX_ACCELERATION) {
+            throw new IllegalArgumentException("Acceleration must be between "
+                            + MIN_ACCELERATION + " and " + MAX_ACCELERATION);
         }
 
         this.acceleration = acceleration;

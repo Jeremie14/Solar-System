@@ -25,7 +25,7 @@ public class Main {
 
             Parameters parameter = new Parameters(controleur);
             SystemDisplay systemDisplay = new SystemDisplay(controleur);
-            SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay);
+            SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay, parameter);
 
             parameter.setMinimumSize(new Dimension(220, 0));
             systemDisplay.setMinimumSize(new Dimension(200, 0));

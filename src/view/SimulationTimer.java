@@ -10,12 +10,19 @@ public class SimulationTimer {
     private final Controleur controleur;
     private final SystemDisplay systemDisplay;
     private final Timer timer;
+    private final Parameters parameters;
 
     private long lastUpdateTime;
 
-    public SimulationTimer(Controleur controleur, SystemDisplay systemDisplay) {
+    public SimulationTimer(
+            Controleur controleur,
+            SystemDisplay systemDisplay,
+            Parameters parameters) {
+
         this.controleur = controleur;
         this.systemDisplay = systemDisplay;
+        this.parameters = parameters;
+
         timer = new Timer(INTERVAL_MS, e -> tick());
     }
 
@@ -36,5 +43,6 @@ public class SimulationTimer {
         lastUpdateTime = currentTime;
         controleur.updateSimulation(deltaTimeSeconds);
         systemDisplay.repaint();
+        parameters.updateElapsedTime();
     }
 }

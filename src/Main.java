@@ -1,33 +1,75 @@
 import javax.swing.*;
+import javax.swing.plaf.basic.BasicSplitPaneUI;
+import javax.swing.plaf.basic.BasicSplitPaneDivider;
 import java.awt.*;
+
 import view.Parameters;
 import view.SystemDisplay;
 import domain.Controleur;
 
-
 public class Main {
-
 
     public static void main(String[] args) {
 
-        JFrame window = new JFrame("Solar System Simulator");
+        SwingUtilities.invokeLater(() -> {
 
-        Controleur controleur = new Controleur();
+            JFrame window = new JFrame("Solar System Simulator");
 
-        window.setSize(800, 600);
-        window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            Controleur controleur = new Controleur();
 
-        Parameters parameter = new Parameters();
-        window.add(parameter, BorderLayout.WEST);
+            window.setSize(800, 600);
+            window.setMinimumSize(new Dimension(600, 400));
+            window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            window.setLayout(new BorderLayout());
 
-        SystemDisplay systemDisplay = new SystemDisplay(controleur);
-        window.add(systemDisplay, BorderLayout.CENTER);
+            Parameters parameter = new Parameters();
+            SystemDisplay systemDisplay = new SystemDisplay(controleur);
 
+            parameter.setMinimumSize(new Dimension(220, 0));
+            systemDisplay.setMinimumSize(new Dimension(200, 0));
+            JSplitPane splitPane = new JSplitPane(
+                    JSplitPane.HORIZONTAL_SPLIT,
+                    parameter,
+                    systemDisplay
+            );
+            splitPane.setContinuousLayout(true);
+            splitPane.setResizeWeight(0.0);
+            splitPane.setOneTouchExpandable(false);
+            splitPane.setBorder(null);
+            splitPane.setUI(new BasicSplitPaneUI() {
 
+                @Override
+                public BasicSplitPaneDivider createDefaultDivider() {
 
+                    return new BasicSplitPaneDivider(this) {
 
+                        @Override
+                        public void paint(Graphics g) {
 
-        window.setVisible(true);
+                            Graphics2D g2 = (Graphics2D) g.create();
 
+                            g2.setRenderingHint(
+                                    RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                            g2.setColor(new Color(51, 65, 85));
+                            g2.fillRect(0, 0, getWidth(), getHeight());
+                            g2.setColor(new Color(148, 163, 184));
+                            int x = getWidth() / 2;
+                            int y = getHeight() / 2;
+                            g2.fillRoundRect(x - 2, y - 20, 4, 40, 4, 4);
+                            g2.dispose();
+                        }
+                    };
+                }
+            });
+
+            splitPane.setDividerSize(10);
+            splitPane.setDividerLocation(260);
+
+            window.add(splitPane, BorderLayout.CENTER);
+
+            window.setLocationRelativeTo(null);
+            window.setVisible(true);
+        });
     }
 }

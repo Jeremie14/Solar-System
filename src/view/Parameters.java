@@ -9,9 +9,6 @@ import java.awt.event.*;
 
 public class Parameters extends JPanel {
 
-    // ==============================
-    // COLOR PALETTE
-    // ==============================
 
     private static final Color PANEL_BACKGROUND =
             new Color(17, 24, 39);
@@ -40,9 +37,6 @@ public class Parameters extends JPanel {
     private static final Color SECONDARY_HOVER =
             new Color(71, 85, 105);
 
-    // ==============================
-    // TYPOGRAPHY
-    // ==============================
 
     private static final Font TITLE_FONT =
             new Font("SansSerif", Font.BOLD, 22);
@@ -79,9 +73,6 @@ public class Parameters extends JPanel {
                 new EmptyBorder(16, 14, 16, 14)
         );
 
-        // ==============================
-        // TITLE
-        // ==============================
 
         JLabel title = new JLabel("Solar System");
 
@@ -91,12 +82,8 @@ public class Parameters extends JPanel {
 
         addRow(title, 0, 12);
 
-        // First separator
         addRow(createSeparator(), 0, 12);
 
-        // ==============================
-        // TIME PASSED
-        // ==============================
 
         JLabel timerW = createLabel("Time passed: ");
 
@@ -106,9 +93,6 @@ public class Parameters extends JPanel {
 
         addIndicator(timerW, areaTime);
 
-        // ==============================
-        // ACCELERATION
-        // ==============================
 
         JLabel speed = createLabel("Acceleration: ");
 
@@ -125,9 +109,6 @@ public class Parameters extends JPanel {
         addRow(speed, 0, 4);
         addRow(factor, 0, 12);
 
-        // ==============================
-        // SIMULATION BUTTONS
-        // ==============================
 
         JButton startButton = createButton(
                 "Start",
@@ -159,9 +140,6 @@ public class Parameters extends JPanel {
 
         addRow(buttonPanel, 0, 16);
 
-        // ==============================
-        // PLANET SELECTION
-        // ==============================
 
         JRadioButton mercury = createRadioButton("Mercury");
         JRadioButton venus = createRadioButton("Venus");
@@ -199,12 +177,8 @@ public class Parameters extends JPanel {
 
         addRow(planetPanel, 0, 14);
 
-        // Second separator
         addRow(createSeparator(), 0, 10);
 
-        // ==============================
-        // PLANET INFORMATION
-        // ==============================
 
         JLabel planetInformation =
                 new JLabel("Planet information:");
@@ -214,12 +188,8 @@ public class Parameters extends JPanel {
 
         addRow(planetInformation, 0, 10);
 
-        // Third separator
         addRow(createSeparator(), 0, 10);
 
-        // ==============================
-        // SELECTED PLANET
-        // ==============================
 
         JLabel selectedPlanet =
                 createLabel("Selected planet: ");
@@ -229,9 +199,6 @@ public class Parameters extends JPanel {
 
         addIndicator(selectedPlanet, selectedPlanetText);
 
-        // ==============================
-        // RADIUS
-        // ==============================
 
         JLabel radius = createLabel("Radius: ");
 
@@ -239,9 +206,6 @@ public class Parameters extends JPanel {
 
         addIndicator(radius, radiusText);
 
-        // ==============================
-        // DISTANCE FROM THE SUN
-        // ==============================
 
         JLabel distance =
                 createLabel("Distance from the sun: ");
@@ -250,9 +214,6 @@ public class Parameters extends JPanel {
 
         addIndicator(distance, distanceText);
 
-        // ==============================
-        // ORBITAL PERIOD
-        // ==============================
 
         JLabel orbitalPeriod =
                 createLabel("Orbital period: ");
@@ -262,9 +223,6 @@ public class Parameters extends JPanel {
 
         addIndicator(orbitalPeriod, orbitalPeriodText);
 
-        // ==============================
-        // ORBITAL SPEED
-        // ==============================
 
         JLabel orbitalSpeed =
                 createLabel("Orbital speed: ");
@@ -274,9 +232,6 @@ public class Parameters extends JPanel {
 
         addIndicator(orbitalSpeed, orbitalSpeedText);
 
-        // ==============================
-        // ORBIT COMPLETED AT
-        // ==============================
 
         JLabel percentage =
                 createLabel("Orbit completed at: ");
@@ -285,9 +240,6 @@ public class Parameters extends JPanel {
 
         addIndicator(percentage, percentageText);
 
-        // ==============================
-        // NUMBER OF ORBITS COMPLETED
-        // ==============================
 
         JLabel nbOrbits =
                 createLabel("Nb orbits completed: ");
@@ -296,12 +248,8 @@ public class Parameters extends JPanel {
 
         addIndicator(nbOrbits, nbOrbitsText);
 
-        // Keeps all components at the top
         addVerticalSpace();
 
-        // ==============================
-        // SCROLL PANE
-        // ==============================
 
         JScrollPane scrollPane = new JScrollPane(content);
 
@@ -356,9 +304,6 @@ public class Parameters extends JPanel {
         add(scrollPane, BorderLayout.CENTER);
     }
 
-    // ==================================
-    // LAYOUT MANAGEMENT
-    // ==================================
 
     private void addRow(
             Component component,
@@ -411,9 +356,6 @@ public class Parameters extends JPanel {
         content.add(spacer, gbc);
     }
 
-    // ==================================
-    // LABEL
-    // ==================================
 
     private JLabel createLabel(String text) {
 
@@ -429,9 +371,6 @@ public class Parameters extends JPanel {
         return label;
     }
 
-    // ==================================
-    // TEXT FIELD
-    // ==================================
 
     private JTextField createTextField() {
 
@@ -468,9 +407,6 @@ public class Parameters extends JPanel {
         return textField;
     }
 
-    // ==================================
-    // COMBO BOX
-    // ==================================
 
     private JComboBox<Integer> createComboBox(
             Integer[] choices) {
@@ -556,9 +492,6 @@ public class Parameters extends JPanel {
         return comboBox;
     }
 
-    // ==================================
-    // BUTTON
-    // ==================================
 
     private JButton createButton(
             String text,
@@ -605,9 +538,6 @@ public class Parameters extends JPanel {
         return button;
     }
 
-    // ==================================
-    // RADIO BUTTON
-    // ==================================
 
     private JRadioButton createRadioButton(String text) {
 
@@ -635,9 +565,6 @@ public class Parameters extends JPanel {
         return radioButton;
     }
 
-    // ==================================
-    // SEPARATOR
-    // ==================================
 
     private JSeparator createSeparator() {
 
@@ -653,9 +580,6 @@ public class Parameters extends JPanel {
         return separator;
     }
 
-    // ==================================
-    // SCROLLBAR BUTTON
-    // ==================================
 
     private JButton createEmptyButton() {
 
@@ -670,9 +594,6 @@ public class Parameters extends JPanel {
         return button;
     }
 
-    // ==================================
-    // RESPONSIVE SCROLLABLE CONTENT
-    // ==================================
 
     private static class ScrollableContent
             extends JPanel implements Scrollable {

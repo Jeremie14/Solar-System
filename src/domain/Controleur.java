@@ -110,4 +110,7 @@ public class Controleur {
         return planet.getOrbit()
                 .getPosition(simulator.getElapsedDays());
     }
+    public double getOrbitalPeriod(){
+        return
+    }
 }

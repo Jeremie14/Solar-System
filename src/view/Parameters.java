@@ -63,6 +63,10 @@ public class Parameters extends JPanel {
 
     private final JTextField areaTime;
 
+    private final JTextField selectedPlanetText;
+    private int selectedPlanetIndex = -1;
+
+    private final JTextField distanceText;
 
     public Parameters(Controleur controleur) {
         this.controleur = controleur;
@@ -141,13 +145,21 @@ public class Parameters extends JPanel {
         addRow(buttonPanel, 0, 16);
 
         JRadioButton mercury = createRadioButton("Mercury");
+        mercury.addActionListener(e -> selectPlanet(1));
         JRadioButton venus = createRadioButton("Venus");
+        venus.addActionListener(e -> selectPlanet(2));
         JRadioButton earth = createRadioButton("Earth");
+        earth.addActionListener(e -> selectPlanet(3));
         JRadioButton mars = createRadioButton("Mars");
+        mars.addActionListener(e -> selectPlanet(4));
         JRadioButton jupiter = createRadioButton("Jupiter");
+        jupiter.addActionListener(e -> selectPlanet(5));
         JRadioButton saturn = createRadioButton("Saturn");
+        saturn.addActionListener(e -> selectPlanet(6));
         JRadioButton uranus = createRadioButton("Uranus");
+        uranus.addActionListener(e -> selectPlanet(7));
         JRadioButton neptune = createRadioButton("Neptune");
+        neptune.addActionListener(e -> selectPlanet(8));
 
         ButtonGroup group = new ButtonGroup();
 
@@ -175,7 +187,8 @@ public class Parameters extends JPanel {
         addRow(createSeparator(), 0, 10);
 
         JLabel selectedPlanet = createLabel("Selected planet: ");
-        JTextField selectedPlanetText = createTextField();
+        selectedPlanetText = createTextField();
+        selectedPlanetText.setText("");
         addIndicator(selectedPlanet, selectedPlanetText);
 
         JLabel radius = createLabel("Radius: ");
@@ -183,7 +196,8 @@ public class Parameters extends JPanel {
         addIndicator(radius, radiusText);
 
         JLabel distance = createLabel("Distance from the sun: ");
-        JTextField distanceText = createTextField();
+        distanceText = createTextField();
+        distanceText.setText("0");
         addIndicator(distance, distanceText);
 
         JLabel orbitalPeriod = createLabel("Orbital period: ");
@@ -495,5 +509,11 @@ public class Parameters extends JPanel {
     public void updateElapsedTime() {
         double elapsedDays = controleur.getElapsedDays();
         areaTime.setText((long) elapsedDays + " earth days");
+    }
+
+    private void selectPlanet(int index) {
+        selectedPlanetIndex = index;
+        selectedPlanetText.setText(controleur.getName(selectedPlanetIndex));
+        //distanceText.setText(controleur.get)
     }
 }

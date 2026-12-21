@@ -1,6 +1,6 @@
 package domain;
 
-import java.util.Timer;
+//import javax.swing.Timer;
 
 public class Simulator {
 
@@ -8,12 +8,8 @@ public class Simulator {
     private int acceleration = 1;
     private boolean running = false;
 
-    Timer timer = new Timer();
     public Simulator(){}
 
-    public Timer timerSimulation(){
-        return timer;
-    }
 
     public void start(){
         running = true;

@@ -1,6 +1,7 @@
 package view;
 
 import domain.Controleur;
+import domain.Position;
 
 import javax.swing.*;
 import java.awt.*;
@@ -81,8 +82,10 @@ public class SystemDisplay extends JPanel {
             double sizeX = controleur.getRadiusX(i);
             double sizeY = controleur.getRadiusY(i);
 
-            double planetX = centerX;
-            double planetY = centerY;
+            Position position = controleur.getPlanetPosition(i);
+
+            double planetX = centerX + position.x() * scale;
+            double planetY = centerY - position.y() * scale;
 
             if (controleur.hasOrbit(i)) {
 

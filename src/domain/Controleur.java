@@ -3,6 +3,8 @@ package domain;
 import domain.Planet;
 import domain.SolarSystem;
 import domain.Simulator;
+import domain.Planet;
+import domain.Position;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,6 +18,7 @@ public class Controleur {
 
     public Controleur() {
         solarSystem = new SolarSystem();
+        simulator = new Simulator();
     }
 
     public List<Planet> getPlanets() {
@@ -39,10 +42,7 @@ public class Controleur {
     }
 
     public String getName(int index){return solarSystem.getPlanets().get(index).getName();}
-    
-    public Timer getTimer(){
-        return simulator.timerSimulation();
-    }
+
 
     public boolean hasOrbit(int index) {
         return solarSystem.getPlanets().get(index).hasOrbit();
@@ -61,5 +61,53 @@ public class Controleur {
     public double getFocalOffset(int index) {
         return solarSystem.getPlanets().get(index)
                 .getOrbit().getFocalOffset();
+    }
+
+    public void startSimulation() {
+        simulator.start();
+    }
+
+    public void stopSimulation() {
+        simulator.stop();
+    }
+
+    public void restartSimulation() {
+        simulator.restart();
+    }
+
+    public void updateSimulation(double deltaTimeSeconds) {
+        simulator.update(deltaTimeSeconds);
+    }
+
+    public void setAcceleration(int acceleration) {
+        simulator.setAcceleration(acceleration);
+    }
+
+    public int getAcceleration() {
+        return simulator.getAcceleration();
+    }
+
+    public double getElapsedDays() {
+        return simulator.getElapsedDays();
+    }
+
+    public boolean isSimulationRunning() {
+        return simulator.isRunning();
+    }
+
+    private Planet getPlanet(int index) {
+        return solarSystem.getPlanets().get(index);
+    }
+
+    public Position getPlanetPosition(int index) {
+
+        Planet planet = getPlanet(index);
+
+        if (!planet.hasOrbit()) {
+            return new Position(0.0, 0.0);
+        }
+
+        return planet.getOrbit()
+                .getPosition(simulator.getElapsedDays());
     }
 }

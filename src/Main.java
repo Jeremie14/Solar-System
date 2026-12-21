@@ -6,6 +6,7 @@ import java.awt.*;
 import view.Parameters;
 import view.SystemDisplay;
 import domain.Controleur;
+import view.SimulationTimer;
 
 public class Main {
 
@@ -24,6 +25,7 @@ public class Main {
 
             Parameters parameter = new Parameters();
             SystemDisplay systemDisplay = new SystemDisplay(controleur);
+            SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay);
 
             parameter.setMinimumSize(new Dimension(220, 0));
             systemDisplay.setMinimumSize(new Dimension(200, 0));
@@ -70,6 +72,9 @@ public class Main {
 
             window.setLocationRelativeTo(null);
             window.setVisible(true);
+
+            controleur.startSimulation();
+            simulationTimer.start();
         });
     }
 }

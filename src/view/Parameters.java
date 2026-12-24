@@ -527,5 +527,10 @@ public class Parameters extends JPanel {
         }
         double orbitalSpeed = controleur.getOrbitalSpeed(selectedPlanetIndex);
         orbitalSpeedText.setText(String.format("%.2f km/s", orbitalSpeed));
+        updatePlanetDistanceFromSun(selectedPlanetIndex);
+    }
+    public void updatePlanetDistanceFromSun(int index) {
+        double distanceKm = controleur.getDistanceBetweenSunAndPlanet(index);
+        distanceText.setText(String.format("%,.0f km", distanceKm));
     }
 }

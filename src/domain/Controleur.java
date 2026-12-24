@@ -117,4 +117,8 @@ public class Controleur {
     public double getOrbitalSpeed(int index) {
         return getPlanet(index).getOrbit().getOrbitalSpeed(simulator.getElapsedDays());
     }
+
+    public double getDistanceBetweenSunAndPlanet(int index){
+        return getPlanet(index).getOrbit().getPhysicalDistanceKm(simulator.getElapsedDays());
+    }
 }

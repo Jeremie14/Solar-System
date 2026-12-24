@@ -44,5 +44,9 @@ public class SimulationTimer {
         controleur.updateSimulation(deltaTimeSeconds);
         systemDisplay.repaint();
         parameters.updateElapsedTime();
+        controleur.updateSimulation(deltaTimeSeconds);
+        systemDisplay.repaint();
+        parameters.updateElapsedTime();
+        parameters.updatePlanetInformation();
     }
 }

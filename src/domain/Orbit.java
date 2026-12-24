@@ -6,13 +6,19 @@ public class Orbit {
     private final double eccentricity;
     private final double orbitalPeriod;
 
-    public Orbit(double semiMajorAxis,
-                 double eccentricity,
-                 double orbitalPeriod) {
+    private final double physicalSemiMajorAxisKm;
+    private static final double SUN_GRAVITATIONAL_PARAMETER = 1.32712440018e11;
+
+    public Orbit(
+            double semiMajorAxis,
+            double eccentricity,
+            double orbitalPeriod,
+            double physicalSemiMajorAxisKm) {
 
         this.semiMajorAxis = semiMajorAxis;
         this.eccentricity = eccentricity;
         this.orbitalPeriod = orbitalPeriod;
+        this.physicalSemiMajorAxisKm = physicalSemiMajorAxisKm;
     }
 
     public double getSemiMajorAxis() {
@@ -74,5 +80,15 @@ public class Orbit {
         double y = -getSemiMinorAxis() * Math.sin(eccentricAnomaly);
 
         return new Position(x, y);
+    }
+
+    public double getPhysicalDistanceKm(double elapsedDays) {
+        double meanAnomaly = calculateMeanAnomaly(elapsedDays);
+        double eccentricAnomaly = calculateEccentricAnomaly(meanAnomaly);
+        return physicalSemiMajorAxisKm * (1 - eccentricity * Math.cos(eccentricAnomaly));
+    }
+    public double getOrbitalSpeed(double elapsedDays) {
+        double r = getPhysicalDistanceKm(elapsedDays);
+        return Math.sqrt(SUN_GRAVITATIONAL_PARAMETER * (2.0 / r - 1.0 / physicalSemiMajorAxisKm));
     }
 }

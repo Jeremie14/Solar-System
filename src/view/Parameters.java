@@ -68,6 +68,10 @@ public class Parameters extends JPanel {
 
     private final JTextField distanceText;
 
+    private final JTextField orbitalPeriodText;
+
+    private final JTextField orbitalSpeedText;
+
     public Parameters(Controleur controleur) {
         this.controleur = controleur;
         setBackground(PANEL_BACKGROUND);
@@ -201,12 +205,12 @@ public class Parameters extends JPanel {
         addIndicator(distance, distanceText);
 
         JLabel orbitalPeriod = createLabel("Orbital period: ");
-        JTextField orbitalPeriodText = createTextField();
+        orbitalPeriodText = createTextField();
         addIndicator(orbitalPeriod, orbitalPeriodText);
 
 
         JLabel orbitalSpeed = createLabel("Orbital speed: ");
-        JTextField orbitalSpeedText = createTextField();
+        orbitalSpeedText = createTextField();
         addIndicator(orbitalSpeed, orbitalSpeedText);
 
         JLabel percentage = createLabel("Orbit completed at: ");
@@ -513,7 +517,15 @@ public class Parameters extends JPanel {
 
     private void selectPlanet(int index) {
         selectedPlanetIndex = index;
-        selectedPlanetText.setText(controleur.getName(selectedPlanetIndex));
-        //distanceText.setText(controleur.get)
+        selectedPlanetText.setText(controleur.getName(index));
+        orbitalPeriodText.setText(controleur.getOrbitalPeriod(index) + " days");
+        updatePlanetInformation();
+    }
+    public void updatePlanetInformation() {
+        if (selectedPlanetIndex == -1) {
+            return;
+        }
+        double orbitalSpeed = controleur.getOrbitalSpeed(selectedPlanetIndex);
+        orbitalSpeedText.setText(String.format("%.2f km/s", orbitalSpeed));
     }
 }

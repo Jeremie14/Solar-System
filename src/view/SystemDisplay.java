@@ -16,6 +16,8 @@ public class SystemDisplay extends JPanel {
 
     private static final double MARGIN = 25.0;
 
+    private final PlanetRenderer planetRenderer = new PlanetRenderer();
+
     public SystemDisplay(Controleur controleur) {
         this.controleur = controleur;
         setBackground(Color.BLACK);
@@ -73,59 +75,34 @@ public class SystemDisplay extends JPanel {
         }
     }
 
-    private void drawPlanets(Graphics2D g2,
-                             double centerX,
-                             double centerY,
-                             double scale) {
-
+    private void drawPlanets(Graphics2D g2, double centerX, double centerY, double scale) {
         for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
-
-            g2.setColor(controleur.getColor(i));
-
             double sizeX = controleur.getRadiusX(i);
             double sizeY = controleur.getRadiusY(i);
-
             Position position = controleur.getPlanetPosition(i);
-
             double planetX = centerX + position.x() * scale;
             double planetY = centerY - position.y() * scale;
-
-            double x = planetX - sizeX / 2.0;
-            double y = planetY - sizeY / 2.0;
-
-            Ellipse2D.Double planet = new Ellipse2D.Double(
-                    x, y, sizeX, sizeY
-            );
-
-            g2.fill(planet);
+            planetRenderer.drawPlanet(g2, controleur.getName(i), (int) Math.round(planetX),
+                    (int) Math.round(planetY), (int) Math.round(sizeX), (int) Math.round(sizeY));
         }
     }
 
     private double calculateScale() {
-
         double maxExtent = 0.0;
-
         for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
             if (controleur.hasOrbit(i)) {
-
                 double a = controleur.getSemiMajorAxis(i);
                 double c = controleur.getFocalOffset(i);
-
                 maxExtent = Math.max(maxExtent, a + c);
             }
         }
-
         if (maxExtent == 0.0) {
             return 1.0;
         }
-
         double availableWidth = getWidth() / 2.0 - MARGIN;
         double availableHeight = getHeight() / 2.0 - MARGIN;
-
         double scaleX = availableWidth / maxExtent;
         double scaleY = availableHeight / maxExtent;
-
-        return Math.max(0.0, Math.min(1.0, Math.min(scaleX, scaleY))
-        );
+        return Math.max(0.0, Math.min(1.0, Math.min(scaleX, scaleY)));
     }
 }

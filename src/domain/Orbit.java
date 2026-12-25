@@ -91,4 +91,8 @@ public class Orbit {
         double r = getPhysicalDistanceKm(elapsedDays);
         return Math.sqrt(SUN_GRAVITATIONAL_PARAMETER * (2.0 / r - 1.0 / physicalSemiMajorAxisKm));
     }
+
+    public double getOrbitCompletionPercentage(double elapsedDays) {
+        return ((elapsedDays % orbitalPeriod) / orbitalPeriod) * 100.0;
+    }
 }

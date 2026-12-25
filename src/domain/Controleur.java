@@ -121,4 +121,8 @@ public class Controleur {
     public double getDistanceBetweenSunAndPlanet(int index){
         return getPlanet(index).getOrbit().getPhysicalDistanceKm(simulator.getElapsedDays());
     }
+
+    public double getOrbitCompletionPercentage(int index) {
+        return getPlanet(index).getOrbit().getOrbitCompletionPercentage(simulator.getElapsedDays());
+    }
 }

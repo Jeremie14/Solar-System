@@ -125,4 +125,8 @@ public class Controleur {
     public double getOrbitCompletionPercentage(int index) {
         return getPlanet(index).getOrbit().getOrbitCompletionPercentage(simulator.getElapsedDays());
     }
+
+    public int getNbCompletedOrbits(int index){
+        return getPlanet(index).getOrbit().getCompletedOrbits(simulator.getElapsedDays());
+    }
 }

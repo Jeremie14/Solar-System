@@ -74,6 +74,8 @@ public class Parameters extends JPanel {
 
     private final JTextField percentageText;
 
+    private final JTextField nbOrbitsText;
+
     public Parameters(Controleur controleur) {
         this.controleur = controleur;
         setBackground(PANEL_BACKGROUND);
@@ -219,8 +221,8 @@ public class Parameters extends JPanel {
         percentageText = createTextField();
         addIndicator(percentage, percentageText);
 
-        JLabel nbOrbits = createLabel("Nb orbits completed: ");
-        JTextField nbOrbitsText = createTextField();
+        JLabel nbOrbits = createLabel("Number of orbits completed: ");
+        nbOrbitsText = createTextField();
         addIndicator(nbOrbits, nbOrbitsText);
         addVerticalSpace();
 
@@ -531,6 +533,7 @@ public class Parameters extends JPanel {
         orbitalSpeedText.setText(String.format("%.2f km/s", orbitalSpeed));
         updatePlanetDistanceFromSun(selectedPlanetIndex);
         updatePlanetOrbitPercentage(selectedPlanetIndex);
+        updatePlanetNbOrbits(selectedPlanetIndex);
     }
     public void updatePlanetDistanceFromSun(int index) {
         double distanceKm = controleur.getDistanceBetweenSunAndPlanet(index);
@@ -540,5 +543,10 @@ public class Parameters extends JPanel {
     private void updatePlanetOrbitPercentage(int index) {
         double percentage = controleur.getOrbitCompletionPercentage(index);
         percentageText.setText(String.format("%.2f%%", percentage));
+    }
+
+    private void updatePlanetNbOrbits(int index){
+        int number = controleur.getNbCompletedOrbits(index);
+        nbOrbitsText.setText(String.format("%,d", number));
     }
 }

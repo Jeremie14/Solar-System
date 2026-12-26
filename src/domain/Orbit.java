@@ -95,4 +95,8 @@ public class Orbit {
     public double getOrbitCompletionPercentage(double elapsedDays) {
         return ((elapsedDays % orbitalPeriod) / orbitalPeriod) * 100.0;
     }
+
+    public int getCompletedOrbits(double elapsedDays) {
+        return (int) (elapsedDays / orbitalPeriod);
+    }
 }

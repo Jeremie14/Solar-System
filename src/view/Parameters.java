@@ -1,358 +1,386 @@
 package view;
 
+import domain.Controleur;
+import domain.Planet;
+
 import javax.swing.*;
+import javax.swing.border.AbstractBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.plaf.basic.BasicScrollBarUI;
 import java.awt.*;
-import java.awt.event.*;
-
-import domain.Controleur;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Locale;
 
 public class Parameters extends JPanel {
 
+    private static final Color PANEL_BACKGROUND = new Color(11, 18, 32);
+    private static final Color SECTION_BACKGROUND = new Color(17, 24, 39);
+    private static final Color FIELD_BACKGROUND = new Color(30, 41, 59);
+    private static final Color BORDER_COLOR = new Color(51, 65, 85);
+    private static final Color PRIMARY_TEXT = new Color(241, 245, 249);
+    private static final Color SECONDARY_TEXT = new Color(148, 163, 184);
+    private static final Color SECTION_TEXT = new Color(147, 197, 253);
+    private static final Color PRIMARY_BUTTON = new Color(37, 99, 235);
+    private static final Color PRIMARY_HOVER = new Color(29, 78, 216);
+    private static final Color SECONDARY_BUTTON = new Color(51, 65, 85);
+    private static final Color SECONDARY_HOVER = new Color(71, 85, 105);
+    private static final Color SELECTED_BACKGROUND = new Color(23, 44, 80);
 
-    private static final Color PANEL_BACKGROUND =
-            new Color(17, 24, 39);
+    private static final Font TITLE_FONT = new Font("SansSerif", Font.BOLD, 22);
+    private static final Font SECTION_FONT = new Font("SansSerif", Font.BOLD, 14);
+    private static final Font PLANET_FONT = new Font("SansSerif", Font.BOLD, 24);
+    private static final Font LABEL_FONT = new Font("SansSerif", Font.PLAIN, 12);
+    private static final Font VALUE_FONT = new Font("SansSerif", Font.PLAIN, 12);
+    private static final Font BUTTON_FONT = new Font("SansSerif", Font.BOLD, 12);
+    private static final Font THUMBNAIL_FONT = new Font("SansSerif", Font.PLAIN, 11);
 
-    private static final Color FIELD_BACKGROUND =
-            new Color(30, 41, 59);
+    private static final int PANEL_WIDTH = 370;
+    private static final int MIN_PANEL_WIDTH = 340;
+    private static final int PANEL_HEIGHT = 800;
+    private static final int PANEL_PADDING = 12;
+    private static final int SECTION_PADDING = 12;
+    private static final int SECTION_GAP = 10;
+    private static final int ROW_GAP = 7;
+    private static final int CORNER_RADIUS = 12;
+    private static final int THUMBNAIL_SIZE = 36;
+    private static final int PLANET_IMAGE_SIZE = 85;
+    private static final int PLANET_COLUMNS = 4;
+    private static final int BUTTON_HEIGHT = 32;
+    private static final int PROGRESS_HEIGHT = 10;
+    private static final int PROGRESS_SCALE = 100;
+    private static final int SCROLL_INCREMENT = 16;
 
-    private static final Color BORDER_COLOR =
-            new Color(51, 65, 85);
-
-    private static final Color PRIMARY_TEXT =
-            new Color(241, 245, 249);
-
-    private static final Color SECONDARY_TEXT =
-            new Color(148, 163, 184);
-
-    private static final Color PRIMARY_BUTTON =
-            new Color(37, 99, 235);
-
-    private static final Color PRIMARY_HOVER =
-            new Color(29, 78, 216);
-
-    private static final Color SECONDARY_BUTTON =
-            new Color(51, 65, 85);
-
-    private static final Color SECONDARY_HOVER =
-            new Color(71, 85, 105);
-
-
-    private static final Font TITLE_FONT =
-            new Font("SansSerif", Font.BOLD, 22);
-
-    private static final Font SECTION_FONT =
-            new Font("SansSerif", Font.BOLD, 15);
-
-    private static final Font LABEL_FONT =
-            new Font("SansSerif", Font.PLAIN, 12);
-
-    private static final Font FIELD_FONT =
-            new Font("SansSerif", Font.PLAIN, 13);
-
-    private static final Font BUTTON_FONT =
-            new Font("SansSerif", Font.BOLD, 12);
-
-    private final JPanel content;
-
-    private int currentRow = 0;
+    private static final Integer[] ACCELERATION_CHOICES = {1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
 
     private final Controleur controleur;
+    private final Map<Planet, JToggleButton> planetButtons = new HashMap<>();
 
-    private final JTextField areaTime;
+    private final JLabel elapsedTime = createValueLabel();
+    private final JLabel planetName = createLabel("", PLANET_FONT, PRIMARY_TEXT);
+    private final JLabel planetType = createLabel("", LABEL_FONT, SECONDARY_TEXT);
+    private final JLabel planetRank = createLabel("", LABEL_FONT, SECONDARY_TEXT);
+    private final JLabel planetImage = new JLabel();
 
-    private final JTextField selectedPlanetText;
-    private int selectedPlanetIndex = -1;
+    private final JLabel diameterText = createValueLabel();
+    private final JLabel massText = createValueLabel();
+    private final JLabel gravityText = createValueLabel();
+    private final JLabel densityText = createValueLabel();
+    private final JLabel orbitalPeriodText = createValueLabel();
+    private final JLabel rotationPeriodText = createValueLabel();
+    private final JLabel eccentricityText = createValueLabel();
 
-    private final JTextField distanceText;
+    private final JLabel distanceText = createValueLabel();
+    private final JLabel orbitalSpeedText = createValueLabel();
+    private final JLabel nbOrbitsText = createValueLabel();
+    private final JLabel percentageText = createValueLabel();
 
-    private final JTextField orbitalPeriodText;
-
-    private final JTextField orbitalSpeedText;
-
-    private final JTextField percentageText;
-
-    private final JTextField nbOrbitsText;
+    private final JProgressBar orbitProgress = new JProgressBar(0, 100 * PROGRESS_SCALE);
 
     public Parameters(Controleur controleur) {
         this.controleur = controleur;
+
         setBackground(PANEL_BACKGROUND);
-        setPreferredSize(new Dimension(260, 800));
-        setMinimumSize(new Dimension(200, 0));
+        setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
+        setMinimumSize(new Dimension(MIN_PANEL_WIDTH, 0));
         setLayout(new BorderLayout());
 
-        content = new ScrollableContent();
-
+        JPanel content = new ScrollableContent();
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
         content.setBackground(PANEL_BACKGROUND);
-        content.setLayout(new GridBagLayout());
-        content.setBorder(new EmptyBorder(16, 14, 16, 14));
+        content.setBorder(new EmptyBorder(PANEL_PADDING, PANEL_PADDING, PANEL_PADDING, PANEL_PADDING));
 
-
-        JLabel title = new JLabel("Solar System");
-        title.setFont(TITLE_FONT);
-        title.setForeground(PRIMARY_TEXT);
+        JLabel title = createLabel("Solar System", TITLE_FONT, PRIMARY_TEXT);
         title.setHorizontalAlignment(SwingConstants.CENTER);
-        addRow(title, 0, 12);
-        addRow(createSeparator(), 0, 12);
 
-        JLabel timerW = createLabel("Time passed: ");
-        areaTime = createTextField();
-        areaTime.setText("0 days");
-        addIndicator(timerW, areaTime);
+        JPanel titlePanel = createTransparentPanel(new BorderLayout());
+        titlePanel.add(title, BorderLayout.CENTER);
 
-        JLabel speed = createLabel("Acceleration: ");
-        Integer[] choices = {1, 2, 3, 4, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100};
-        JComboBox<Integer> factor = createComboBox(choices);
-        factor.setSelectedItem(controleur.getAcceleration());
-        factor.addActionListener(e -> {
-            Integer selected = (Integer) factor.getSelectedItem();
+        content.add(titlePanel);
+        content.add(Box.createVerticalStrut(SECTION_GAP));
+
+        addSection(content, createSimulationSection());
+        addSection(content, createPlanetSelectionSection());
+        addSection(content, createCharacteristicsSection());
+        addSection(content, createLiveDataSection());
+
+        content.add(Box.createVerticalGlue());
+
+        add(createScrollPane(content), BorderLayout.CENTER);
+
+        updateElapsedTime();
+        updateSelectedPlanet();
+    }
+
+    private JPanel createSimulationSection() {
+        JPanel section = createSection("Simulation controls");
+
+        addIndicator(section, "Elapsed time", elapsedTime);
+
+        JComboBox<Integer> acceleration = createAccelerationComboBox();
+        acceleration.setSelectedItem(controleur.getAcceleration());
+
+        acceleration.addActionListener(e -> {
+            Integer selected = (Integer) acceleration.getSelectedItem();
             if (selected != null) {
                 controleur.setAcceleration(selected);
             }
         });
-        addRow(speed, 0, 4);
-        addRow(factor, 0, 12);
 
-        JButton startButton = createButton(
-                "Start",
-                PRIMARY_BUTTON,
-                PRIMARY_HOVER
-        );
-        startButton.addActionListener(e -> {
-            controleur.startSimulation();
-        });
+        JPanel accelerationRow = createTransparentPanel(new BorderLayout(ROW_GAP, 0));
+        accelerationRow.add(createLabel("Acceleration", LABEL_FONT, SECONDARY_TEXT), BorderLayout.WEST);
+        accelerationRow.add(acceleration, BorderLayout.EAST);
 
-        JButton stopButton = createButton(
-                "Stop",
-                SECONDARY_BUTTON,
-                SECONDARY_HOVER
-        );
-        stopButton.addActionListener(e -> {
-            controleur.stopSimulation();
-        });
+        section.add(accelerationRow);
+        section.add(Box.createVerticalStrut(SECTION_GAP));
 
-        JButton restartButton = createButton(
-                "Restart",
-                SECONDARY_BUTTON,
-                SECONDARY_HOVER
-        );
+        JButton startButton = createButton("Start", PRIMARY_BUTTON, PRIMARY_HOVER);
+        JButton stopButton = createButton("Stop", SECONDARY_BUTTON, SECONDARY_HOVER);
+        JButton restartButton = createButton("Restart", SECONDARY_BUTTON, SECONDARY_HOVER);
+
+        startButton.addActionListener(e -> controleur.startSimulation());
+        stopButton.addActionListener(e -> controleur.stopSimulation());
         restartButton.addActionListener(e -> {
             controleur.restartSimulation();
+            updateElapsedTime();
+            updatePlanetInformation();
         });
 
-        JPanel buttonPanel = new JPanel(new GridLayout(1, 3, 4, 0));
+        JPanel buttons = createTransparentPanel(new GridLayout(1, 3, ROW_GAP, 0));
+        buttons.add(startButton);
+        buttons.add(stopButton);
+        buttons.add(restartButton);
 
-        buttonPanel.setOpaque(false);
+        section.add(buttons);
 
-        buttonPanel.add(startButton);
-        buttonPanel.add(stopButton);
-        buttonPanel.add(restartButton);
+        return section;
+    }
 
-        addRow(buttonPanel, 0, 16);
+    private JPanel createPlanetSelectionSection() {
+        JPanel section = createSection("Planet selection");
 
-        JRadioButton mercury = createRadioButton("Mercury");
-        mercury.addActionListener(e -> selectPlanet(1));
-        JRadioButton venus = createRadioButton("Venus");
-        venus.addActionListener(e -> selectPlanet(2));
-        JRadioButton earth = createRadioButton("Earth");
-        earth.addActionListener(e -> selectPlanet(3));
-        JRadioButton mars = createRadioButton("Mars");
-        mars.addActionListener(e -> selectPlanet(4));
-        JRadioButton jupiter = createRadioButton("Jupiter");
-        jupiter.addActionListener(e -> selectPlanet(5));
-        JRadioButton saturn = createRadioButton("Saturn");
-        saturn.addActionListener(e -> selectPlanet(6));
-        JRadioButton uranus = createRadioButton("Uranus");
-        uranus.addActionListener(e -> selectPlanet(7));
-        JRadioButton neptune = createRadioButton("Neptune");
-        neptune.addActionListener(e -> selectPlanet(8));
+        JPanel header = createTransparentPanel(new BorderLayout(SECTION_GAP, 0));
 
+        planetImage.setPreferredSize(new Dimension(PLANET_IMAGE_SIZE, PLANET_IMAGE_SIZE));
+        planetImage.setHorizontalAlignment(SwingConstants.CENTER);
+
+        JPanel information = createTransparentPanel(new GridLayout(3, 1));
+        information.add(planetName);
+        information.add(planetType);
+        information.add(planetRank);
+
+        header.add(planetImage, BorderLayout.WEST);
+        header.add(information, BorderLayout.CENTER);
+
+        section.add(header);
+        section.add(Box.createVerticalStrut(SECTION_GAP));
+
+        JPanel selectionGrid = createTransparentPanel(new GridLayout(0, PLANET_COLUMNS, ROW_GAP, ROW_GAP));
         ButtonGroup group = new ButtonGroup();
 
-        JPanel planetPanel = new JPanel(
-                new GridLayout(4, 2, 4, 5)
-        );
+        for (Planet planet : controleur.getSelectablePlanets()) {
+            JToggleButton button = createPlanetButton(planet);
+            button.addActionListener(e -> {
+                controleur.selectPlanet(planet);
+                updateSelectedPlanet();
+            });
 
-        planetPanel.setOpaque(false);
-
-        JRadioButton[] planets = {
-                mercury, venus, earth, mars, jupiter, saturn, uranus, neptune
-        };
-
-        for (JRadioButton planet : planets) {
-            group.add(planet);
-            planetPanel.add(planet);
+            planetButtons.put(planet, button);
+            group.add(button);
+            selectionGrid.add(button);
         }
-        addRow(planetPanel, 0, 14);
-        addRow(createSeparator(), 0, 10);
 
-        JLabel planetInformation = new JLabel("Planet information:");
-        planetInformation.setFont(SECTION_FONT);
-        planetInformation.setForeground(PRIMARY_TEXT);
-        addRow(planetInformation, 0, 10);
-        addRow(createSeparator(), 0, 10);
+        section.add(selectionGrid);
 
-        JLabel selectedPlanet = createLabel("Selected planet: ");
-        selectedPlanetText = createTextField();
-        selectedPlanetText.setText("");
-        addIndicator(selectedPlanet, selectedPlanetText);
-
-        JLabel radius = createLabel("Radius: ");
-        JTextField radiusText = createTextField();
-        addIndicator(radius, radiusText);
-
-        JLabel distance = createLabel("Distance from the sun: ");
-        distanceText = createTextField();
-        distanceText.setText("0");
-        addIndicator(distance, distanceText);
-
-        JLabel orbitalPeriod = createLabel("Orbital period: ");
-        orbitalPeriodText = createTextField();
-        addIndicator(orbitalPeriod, orbitalPeriodText);
-
-
-        JLabel orbitalSpeed = createLabel("Orbital speed: ");
-        orbitalSpeedText = createTextField();
-        addIndicator(orbitalSpeed, orbitalSpeedText);
-
-        JLabel percentage = createLabel("Orbit completion: ");
-        percentageText = createTextField();
-        addIndicator(percentage, percentageText);
-
-        JLabel nbOrbits = createLabel("Number of orbits completed: ");
-        nbOrbitsText = createTextField();
-        addIndicator(nbOrbits, nbOrbitsText);
-        addVerticalSpace();
-
-
-        JScrollPane scrollPane = new JScrollPane(content);
-        scrollPane.setBorder(null);
-        scrollPane.setViewportBorder(null);
-        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        scrollPane.getViewport().setBackground(PANEL_BACKGROUND);
-        JScrollBar verticalBar = scrollPane.getVerticalScrollBar();
-        verticalBar.setUnitIncrement(16);
-        verticalBar.setPreferredSize(new Dimension(8, 0));
-
-        verticalBar.setUI(new BasicScrollBarUI() {
-
-            @Override
-            protected void configureScrollBarColors() {
-
-                thumbColor = BORDER_COLOR;
-                trackColor = PANEL_BACKGROUND;
-            }
-
-            @Override
-            protected JButton createDecreaseButton(
-                    int orientation) {
-
-                return createEmptyButton();
-            }
-
-            @Override
-            protected JButton createIncreaseButton(
-                    int orientation) {
-
-                return createEmptyButton();
-            }
-        });
-        add(scrollPane, BorderLayout.CENTER);
+        return section;
     }
 
+    private JPanel createCharacteristicsSection() {
+        JPanel section = createSection("Planetary characteristics");
 
-    private void addRow(Component component, int top, int bottom) {
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = currentRow++;
-        gbc.weightx = 1.0;
-        gbc.weighty = 0.0;
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.NORTHWEST;
-        gbc.insets = new Insets(top, 0, bottom, 0);
-        content.add(component, gbc);
+        addIndicator(section, "Mean diameter", diameterText);
+        addIndicator(section, "Mass", massText);
+        addIndicator(section, "Surface gravity", gravityText);
+        addIndicator(section, "Mean density", densityText);
+        addIndicator(section, "Orbital period", orbitalPeriodText);
+        addIndicator(section, "Rotation period", rotationPeriodText);
+        addIndicator(section, "Orbital eccentricity", eccentricityText);
+
+        return section;
     }
 
-    private void addIndicator(JLabel label, JTextField textField) {
-        addRow(label, 0, 3);
-        addRow(textField, 0, 8);
+    private JPanel createLiveDataSection() {
+        JPanel section = createSection("Live simulation data");
+
+        addIndicator(section, "Distance from Sun", distanceText);
+        addIndicator(section, "Orbital speed", orbitalSpeedText);
+        addIndicator(section, "Completed orbits", nbOrbitsText);
+        addIndicator(section, "Orbit completion", percentageText);
+
+        orbitProgress.setUI(new RoundedProgressBarUI());
+        orbitProgress.setForeground(PRIMARY_BUTTON);
+        orbitProgress.setBackground(BORDER_COLOR);
+        orbitProgress.setBorderPainted(false);
+        orbitProgress.setStringPainted(false);
+        orbitProgress.setOpaque(false);
+        orbitProgress.setPreferredSize(new Dimension(0, PROGRESS_HEIGHT));
+        orbitProgress.setMaximumSize(new Dimension(Integer.MAX_VALUE, PROGRESS_HEIGHT));
+        orbitProgress.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        section.add(orbitProgress);
+
+        return section;
     }
 
-    private void addVerticalSpace() {
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.gridx = 0;
-        gbc.gridy = currentRow++;
-        gbc.weightx = 1.0;
-        gbc.weighty = 1.0;
-        gbc.fill = GridBagConstraints.BOTH;
-        JPanel spacer = new JPanel();
-        spacer.setOpaque(false);
-        content.add(spacer, gbc);
+    private JPanel createSection(String title) {
+        JPanel section = new RoundedPanel(SECTION_BACKGROUND);
+        section.setLayout(new BoxLayout(section, BoxLayout.Y_AXIS));
+        section.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        section.setBorder(BorderFactory.createCompoundBorder(new RoundedBorder(BORDER_COLOR), new EmptyBorder(SECTION_PADDING, SECTION_PADDING, SECTION_PADDING, SECTION_PADDING)));
+
+        JLabel sectionTitle = createLabel(title, SECTION_FONT, SECTION_TEXT);
+        sectionTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        section.add(sectionTitle);
+        section.add(Box.createVerticalStrut(SECTION_GAP));
+
+        return section;
     }
 
+    private void addSection(JPanel content, JPanel section) {
+        section.setMaximumSize(new Dimension(Integer.MAX_VALUE, section.getPreferredSize().height));
+        content.add(section);
+        content.add(Box.createVerticalStrut(SECTION_GAP));
+    }
 
-    private JLabel createLabel(String text) {
+    private void addIndicator(JPanel section, String title, JLabel value) {
+        JPanel row = createTransparentPanel(new BorderLayout(ROW_GAP, 0));
+
+        row.add(createLabel(title, LABEL_FONT, SECONDARY_TEXT), BorderLayout.WEST);
+        row.add(value, BorderLayout.CENTER);
+
+        section.add(row);
+        section.add(Box.createVerticalStrut(ROW_GAP));
+    }
+
+    private JPanel createTransparentPanel(LayoutManager layout) {
+        JPanel panel = new JPanel(layout);
+        panel.setOpaque(false);
+        panel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return panel;
+    }
+
+    private static JLabel createLabel(String text, Font font, Color color) {
         JLabel label = new JLabel(text);
-        label.setFont(LABEL_FONT);
-        label.setForeground(SECONDARY_TEXT);
-        label.setHorizontalAlignment(SwingConstants.LEFT);
-
+        label.setFont(font);
+        label.setForeground(color);
         return label;
     }
 
-
-    private JTextField createTextField() {
-
-        JTextField textField = new JTextField();
-
-        textField.setEnabled(false);
-
-        textField.setFont(FIELD_FONT);
-        textField.setBackground(FIELD_BACKGROUND);
-        textField.setForeground(PRIMARY_TEXT);
-        textField.setDisabledTextColor(PRIMARY_TEXT);
-
-        textField.setHorizontalAlignment(JTextField.CENTER);
-
-        textField.setPreferredSize(new Dimension(100, 25));
-
-        textField.setMinimumSize(new Dimension(0, 25));
-
-        textField.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(
-                                BORDER_COLOR
-                        ),
-                        new EmptyBorder(2, 6, 2, 6)
-                )
-        );
-
-        return textField;
+    private static JLabel createValueLabel() {
+        JLabel label = createLabel("—", VALUE_FONT, PRIMARY_TEXT);
+        label.setHorizontalAlignment(SwingConstants.RIGHT);
+        return label;
     }
 
+    private JButton createButton(String text, Color background, Color hoverColor) {
+        JButton button = new JButton(text) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getModel().isRollover() ? hoverColor : background);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), CORNER_RADIUS, CORNER_RADIUS);
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
 
-    private JComboBox<Integer> createComboBox(Integer[] choices) {
-        JComboBox<Integer> comboBox =
-                new JComboBox<>(choices);
+        button.setFont(BUTTON_FONT);
+        button.setForeground(PRIMARY_TEXT);
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setRolloverEnabled(true);
+        button.setOpaque(false);
+        button.setPreferredSize(new Dimension(0, BUTTON_HEIGHT));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        return button;
+    }
+
+    private JToggleButton createPlanetButton(Planet planet) {
+        JToggleButton button = new JToggleButton(planet.getName(), PlanetImageRepository.getIcon(planet.getName(), THUMBNAIL_SIZE, THUMBNAIL_SIZE)) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+                Color background = isSelected() ? SELECTED_BACKGROUND : getModel().isRollover() ? SECONDARY_HOVER : FIELD_BACKGROUND;
+
+                g2.setColor(background);
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, CORNER_RADIUS, CORNER_RADIUS);
+
+                g2.setColor(isSelected() ? PRIMARY_BUTTON : BORDER_COLOR);
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, CORNER_RADIUS, CORNER_RADIUS);
+
+                g2.dispose();
+                super.paintComponent(g);
+            }
+        };
+
+        button.setFont(THUMBNAIL_FONT);
+        button.setForeground(PRIMARY_TEXT);
+        button.setHorizontalTextPosition(SwingConstants.CENTER);
+        button.setVerticalTextPosition(SwingConstants.BOTTOM);
+        button.setHorizontalAlignment(SwingConstants.CENTER);
+        button.setIconTextGap(4);
+        button.setBorder(new EmptyBorder(5, 2, 5, 2));
+        button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setRolloverEnabled(true);
+        button.setOpaque(false);
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        return button;
+    }
+
+    private JComboBox<Integer> createAccelerationComboBox() {
+        JComboBox<Integer> comboBox = new JComboBox<>(ACCELERATION_CHOICES);
+
+        comboBox.setFont(VALUE_FONT);
+        comboBox.setForeground(PRIMARY_TEXT);
+        comboBox.setBackground(FIELD_BACKGROUND);
+        comboBox.setPreferredSize(new Dimension(95, 28));
+        comboBox.setBorder(new RoundedBorder(BORDER_COLOR));
+        comboBox.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        comboBox.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+
+                label.setText(value == null ? "" : value + "×");
+                label.setHorizontalAlignment(SwingConstants.CENTER);
+                label.setForeground(PRIMARY_TEXT);
+                label.setBackground(isSelected && index >= 0 ? PRIMARY_BUTTON : FIELD_BACKGROUND);
+
+                return label;
+            }
+        });
 
         comboBox.setUI(new BasicComboBoxUI() {
-
             @Override
             protected JButton createArrowButton() {
-
-                JButton arrowButton = new JButton("\u25BE");
-
-                arrowButton.setForeground(PRIMARY_TEXT);
-                arrowButton.setBackground(FIELD_BACKGROUND);
-
-                arrowButton.setBorderPainted(false);
-                arrowButton.setFocusPainted(false);
-                arrowButton.setOpaque(true);
-
-                return arrowButton;
+                JButton arrow = new JButton("▾");
+                arrow.setForeground(PRIMARY_TEXT);
+                arrow.setBackground(FIELD_BACKGROUND);
+                arrow.setBorderPainted(false);
+                arrow.setFocusPainted(false);
+                return arrow;
             }
 
             @Override
@@ -362,120 +390,69 @@ public class Parameters extends JPanel {
             }
 
             @Override
-            public void paintCurrentValue(Graphics g,
-                                          Rectangle bounds, boolean hasFocus) {
-                Graphics copy = g.create();
-                try {
-                    copy.clipRect(bounds.x, bounds.y, bounds.width, bounds.height);
-                    copy.setFont(comboBox.getFont());
-                    copy.setColor(PRIMARY_TEXT);
-                    Object selected = comboBox.getSelectedItem();
-                    if (selected != null) {
-                        String text = selected.toString();
-                        FontMetrics fm = copy.getFontMetrics();
-                        int x = bounds.x + (bounds.width - fm.stringWidth(text)) / 2;
-                        int y = bounds.y + (bounds.height - fm.getHeight()) / 2
-                                + fm.getAscent();
-                        copy.drawString(text, x, y);
-                    }
-                } finally {
-                    copy.dispose();
+            public void paintCurrentValue(Graphics g, Rectangle bounds, boolean hasFocus) {
+                Object selected = comboBox.getSelectedItem();
+
+                if (selected == null) {
+                    return;
                 }
-            }
-        });
 
-        comboBox.setFont(FIELD_FONT);
-        comboBox.setBackground(FIELD_BACKGROUND);
-        comboBox.setForeground(PRIMARY_TEXT);
+                Graphics copy = g.create();
+                copy.clipRect(bounds.x, bounds.y, bounds.width, bounds.height);
+                copy.setFont(comboBox.getFont());
+                copy.setColor(PRIMARY_TEXT);
 
-        comboBox.setPreferredSize(new Dimension(100, 27));
+                String text = selected + "×";
+                FontMetrics metrics = copy.getFontMetrics();
 
-        comboBox.setMinimumSize(new Dimension(0, 27));
+                int x = bounds.x + (bounds.width - metrics.stringWidth(text)) / 2;
+                int y = bounds.y + (bounds.height - metrics.getHeight()) / 2 + metrics.getAscent();
 
-        comboBox.setBorder(BorderFactory.createLineBorder(BORDER_COLOR));
-
-        comboBox.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
-        comboBox.setRenderer(new DefaultListCellRenderer() {
-
-            @Override
-            public Component getListCellRendererComponent(
-                    JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-
-                JLabel label = (JLabel) super.getListCellRendererComponent(
-                        list, value, index, isSelected, cellHasFocus);
-                label.setHorizontalAlignment(SwingConstants.CENTER);
-                label.setForeground(PRIMARY_TEXT);
-                label.setBackground(isSelected && index >= 0 ? PRIMARY_BUTTON : FIELD_BACKGROUND);
-                label.setOpaque(true);
-                return label;
+                copy.drawString(text, x, y);
+                copy.dispose();
             }
         });
 
         return comboBox;
     }
 
+    private JScrollPane createScrollPane(JPanel content) {
+        JScrollPane scrollPane = new JScrollPane(content);
 
-    private JButton createButton(String text, Color background, Color hoverColor) {
-        JButton button = new JButton(text);
-        button.setFont(BUTTON_FONT);
-        button.setForeground(PRIMARY_TEXT);
-        button.setBackground(background);
+        scrollPane.setBorder(null);
+        scrollPane.setViewportBorder(null);
+        scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        scrollPane.getViewport().setBackground(PANEL_BACKGROUND);
 
-        button.setOpaque(true);
-        button.setContentAreaFilled(true);
-        button.setBorderPainted(false);
+        JScrollBar verticalBar = scrollPane.getVerticalScrollBar();
 
-        button.setBorder(new EmptyBorder(5, 3, 5, 3));
+        verticalBar.setUnitIncrement(SCROLL_INCREMENT);
+        verticalBar.setPreferredSize(new Dimension(8, 0));
 
-        button.setPreferredSize(new Dimension(60, 30));
-
-        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-
-        button.addMouseListener(new MouseAdapter() {
-
+        verticalBar.setUI(new BasicScrollBarUI() {
             @Override
-            public void mouseEntered(MouseEvent e) {
-                button.setBackground(hoverColor);
+            protected void configureScrollBarColors() {
+                thumbColor = BORDER_COLOR;
+                trackColor = PANEL_BACKGROUND;
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
-                button.setBackground(background);
+            protected JButton createDecreaseButton(int orientation) {
+                return createEmptyButton();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                return createEmptyButton();
             }
         });
-        return button;
+
+        return scrollPane;
     }
-
-
-    private JRadioButton createRadioButton(String text) {
-        JRadioButton radioButton = new JRadioButton(text);
-        radioButton.setFont(LABEL_FONT);
-        radioButton.setForeground(PRIMARY_TEXT);
-        radioButton.setBackground(PANEL_BACKGROUND);
-        radioButton.setOpaque(false);
-        radioButton.setHorizontalAlignment(SwingConstants.LEFT);
-        radioButton.setBorder(new EmptyBorder(0, 0, 0, 0));
-
-        radioButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-        return radioButton;
-    }
-
-
-    private JSeparator createSeparator() {
-        JSeparator separator = new JSeparator();
-        separator.setForeground(BORDER_COLOR);
-        separator.setBackground(BORDER_COLOR);
-        separator.setPreferredSize(new Dimension(0, 2));
-
-        return separator;
-    }
-
 
     private JButton createEmptyButton() {
-
         JButton button = new JButton();
-
         Dimension zero = new Dimension(0, 0);
 
         button.setPreferredSize(zero);
@@ -485,9 +462,138 @@ public class Parameters extends JPanel {
         return button;
     }
 
+    public void updateElapsedTime() {
+        elapsedTime.setText(String.format(Locale.US, "%,d Earth days", (long) controleur.getElapsedDays()));
+    }
 
-    private static class ScrollableContent
-            extends JPanel implements Scrollable {
+    private void updateSelectedPlanet() {
+        Planet planet = controleur.getSelectedPlanet();
+
+        if (planet == null) {
+            return;
+        }
+
+        planetName.setText(planet.getName());
+        planetType.setText(planet.getType().getDisplayName());
+        planetRank.setText("Planet " + controleur.getSelectedPlanetRank() + " from the Sun");
+        planetImage.setIcon(PlanetImageRepository.getIcon(planet.getName(), PLANET_IMAGE_SIZE, PLANET_IMAGE_SIZE));
+
+        planetButtons.forEach((body, button) -> button.setSelected(body == planet));
+
+        updateStaticCharacteristics();
+        updatePlanetInformation();
+    }
+
+    private void updateStaticCharacteristics() {
+        diameterText.setText(String.format(Locale.US, "%,.0f km", controleur.getSelectedPlanetDiameter()));
+        massText.setText(formatMass(controleur.getSelectedPlanetMass()));
+        gravityText.setText(String.format(Locale.US, "%.2f m/s²", controleur.getSelectedPlanetGravity()));
+        densityText.setText(String.format(Locale.US, "%.2f g/cm³", controleur.getSelectedPlanetDensity()));
+        orbitalPeriodText.setText(String.format(Locale.US, "%,.2f days", controleur.getSelectedPlanetOrbitalPeriod()));
+        eccentricityText.setText(String.format(Locale.US, "%.4f", controleur.getSelectedPlanetEccentricity()));
+
+        double rotation = controleur.getSelectedPlanetRotationPeriod();
+        rotationPeriodText.setText(String.format(Locale.US, "%,.2f h%s", Math.abs(rotation), rotation < 0 ? " (Retrograde)" : ""));
+    }
+
+    private String formatMass(double mass) {
+        if (mass <= 0) {
+            return "0 kg";
+        }
+
+        int exponent = (int) Math.floor(Math.log10(mass));
+        double mantissa = mass / Math.pow(10, exponent);
+
+        return String.format(Locale.US, "<html>%.3f × 10<sup>%d</sup> kg</html>", mantissa, exponent);
+    }
+
+    public void updatePlanetInformation() {
+        if (controleur.getSelectedPlanet() == null) {
+            return;
+        }
+
+        distanceText.setText(String.format(Locale.US, "%,.0f km", controleur.getSelectedPlanetDistance()));
+        orbitalSpeedText.setText(String.format(Locale.US, "%.2f km/s", controleur.getSelectedPlanetOrbitalSpeed()));
+        nbOrbitsText.setText(String.format(Locale.US, "%,d", controleur.getSelectedPlanetCompletedOrbits()));
+
+        double percentage = controleur.getSelectedPlanetOrbitCompletion();
+
+        percentageText.setText(String.format(Locale.US, "%.2f%%", percentage));
+        orbitProgress.setValue((int) Math.round(percentage * PROGRESS_SCALE));
+    }
+
+    private static class RoundedPanel extends JPanel {
+
+        private final Color background;
+
+        public RoundedPanel(Color background) {
+            this.background = background;
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(background);
+            g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, CORNER_RADIUS, CORNER_RADIUS);
+            g2.dispose();
+        }
+    }
+
+    private static class RoundedBorder extends AbstractBorder {
+
+        private final Color color;
+
+        public RoundedBorder(Color color) {
+            this.color = color;
+        }
+
+        @Override
+        public void paintBorder(Component component, Graphics g, int x, int y, int width, int height) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(color);
+            g2.drawRoundRect(x, y, width - 1, height - 1, CORNER_RADIUS, CORNER_RADIUS);
+            g2.dispose();
+        }
+
+        @Override
+        public Insets getBorderInsets(Component component) {
+            return new Insets(1, 1, 1, 1);
+        }
+
+        @Override
+        public Insets getBorderInsets(Component component, Insets insets) {
+            insets.set(1, 1, 1, 1);
+            return insets;
+        }
+    }
+
+    private static class RoundedProgressBarUI extends javax.swing.plaf.basic.BasicProgressBarUI {
+
+        @Override
+        protected void paintDeterminate(Graphics g, JComponent component) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            int width = component.getWidth();
+            int height = component.getHeight();
+            int filledWidth = (int) Math.round(width * progressBar.getPercentComplete());
+
+            g2.setColor(progressBar.getBackground());
+            g2.fillRoundRect(0, 0, width, height, height, height);
+
+            g2.setColor(progressBar.getForeground());
+            g2.fillRoundRect(0, 0, filledWidth, height, height, height);
+
+            g2.dispose();
+        }
+    }
+
+    private static class ScrollableContent extends JPanel implements Scrollable {
 
         @Override
         public Dimension getPreferredScrollableViewportSize() {
@@ -496,12 +602,12 @@ public class Parameters extends JPanel {
 
         @Override
         public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
-            return 16;
+            return SCROLL_INCREMENT;
         }
 
         @Override
         public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
-            return Math.max(16, visibleRect.height - 16);
+            return Math.max(SCROLL_INCREMENT, visibleRect.height - SCROLL_INCREMENT);
         }
 
         @Override
@@ -513,40 +619,5 @@ public class Parameters extends JPanel {
         public boolean getScrollableTracksViewportHeight() {
             return false;
         }
-    }
-    public void updateElapsedTime() {
-        double elapsedDays = controleur.getElapsedDays();
-        areaTime.setText((long) elapsedDays + " earth days");
-    }
-
-    private void selectPlanet(int index) {
-        selectedPlanetIndex = index;
-        selectedPlanetText.setText(controleur.getName(index));
-        orbitalPeriodText.setText(controleur.getOrbitalPeriod(index) + " days");
-        updatePlanetInformation();
-    }
-    public void updatePlanetInformation() {
-        if (selectedPlanetIndex == -1) {
-            return;
-        }
-        double orbitalSpeed = controleur.getOrbitalSpeed(selectedPlanetIndex);
-        orbitalSpeedText.setText(String.format("%.2f km/s", orbitalSpeed));
-        updatePlanetDistanceFromSun(selectedPlanetIndex);
-        updatePlanetOrbitPercentage(selectedPlanetIndex);
-        updatePlanetNbOrbits(selectedPlanetIndex);
-    }
-    public void updatePlanetDistanceFromSun(int index) {
-        double distanceKm = controleur.getDistanceBetweenSunAndPlanet(index);
-        distanceText.setText(String.format("%,.0f km", distanceKm));
-    }
-
-    private void updatePlanetOrbitPercentage(int index) {
-        double percentage = controleur.getOrbitCompletionPercentage(index);
-        percentageText.setText(String.format("%.2f%%", percentage));
-    }
-
-    private void updatePlanetNbOrbits(int index){
-        int number = controleur.getNbCompletedOrbits(index);
-        nbOrbitsText.setText(String.format("%,d", number));
     }
 }

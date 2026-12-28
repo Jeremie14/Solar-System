@@ -115,11 +115,7 @@ public class Controleur {
     }
 
     public Position getPlanetPosition(int index) {
-        Planet planet = getPlanet(index);
-        if (!planet.hasOrbit()) {
-            return new Position(0.0, 0.0);
-        }
-        return planet.getOrbit().getPosition(simulator.getElapsedDays());
+        return getPlanet(index).getPosition(simulator.getElapsedDays());
     }
 
     public double getOrbitalPeriod(int index) {
@@ -185,4 +181,5 @@ public class Controleur {
     public int getSelectedPlanetCompletedOrbits() {
         return selectedPlanet.getOrbit().getCompletedOrbits(getElapsedDays());
     }
+
 }

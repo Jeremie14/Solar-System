@@ -596,4 +596,184 @@ class PlanetTest {
 
         assertEquals(expectedGravity, planet.getSurfaceGravity(), DELTA);
     }
+
+    @Test
+    void getPositionShouldReturnInitialPosition() {
+        Planet planet = createEarth();
+        Position position = planet.getPosition(0.0);
+        assertEquals(91.503, position.x(), DELTA);
+        assertEquals(0.0, position.y(), DELTA);
+    }
+
+    @Test
+    void getPositionShouldReturnPositionAtPerihelion() {
+        Planet planet = createEarth();
+        Position position = planet.getPosition(182.625);
+        assertEquals(-88.497, position.x(), DELTA);
+        assertEquals(0.0, position.y(), DELTA);
+    }
+
+    @Test
+    void getPositionShouldReturnOriginForSun() {
+        Planet sun = createSun();
+        assertEquals(new Position(0.0, 0.0), sun.getPosition(0.0));
+    }
+
+    @Test
+    void getPositionShouldChangeOverTime() {
+        Planet planet = createEarth();
+        assertNotEquals(planet.getPosition(0.0), planet.getPosition(100.0));
+    }
+
+    @Test
+    void getPositionShouldMatchOrbitPosition() {
+        Planet planet = createEarth();
+        Position expected = planet.getOrbit().getPosition(50.0);
+        assertEquals(expected, planet.getPosition(50.0));
+    }
+
+    @Test
+    void getPositionShouldReturnInitialPositionAfterFullOrbit() {
+        Planet planet = createEarth();
+        Position initial = planet.getPosition(0.0);
+        Position result = planet.getPosition(365.25);
+        assertEquals(initial.x(), result.x(), DELTA);
+        assertEquals(initial.y(), result.y(), DELTA);
+    }
+
+    @Test
+    void getPositionShouldReturnInitialPositionAfterMultipleOrbits() {
+        Planet planet = createEarth();
+        Position initial = planet.getPosition(0.0);
+        Position result = planet.getPosition(3652.5);
+        assertEquals(initial.x(), result.x(), DELTA);
+        assertEquals(initial.y(), result.y(), DELTA);
+    }
+
+    @Test
+    void getPositionShouldSupportFractionalElapsedDays() {
+        Planet planet = createEarth();
+        assertEquals(planet.getOrbit().getPosition(0.125), planet.getPosition(0.125));
+    }
+
+    @Test
+    void getPositionShouldRemainAtOriginForSunAfterElapsedTime() {
+        Planet sun = createSun();
+        assertEquals(new Position(0.0, 0.0), sun.getPosition(365.25));
+    }
+
+    @Test
+    void getPositionShouldRemainAtOriginForSunAfterLargeElapsedTime() {
+        Planet sun = createSun();
+        assertEquals(new Position(0.0, 0.0), sun.getPosition(1e12));
+    }
+
+    @Test
+    void getPositionShouldAcceptNegativeZero() {
+        Planet planet = createEarth();
+        assertEquals(planet.getPosition(0.0), planet.getPosition(-0.0));
+    }
+
+    @Test
+    void getPositionShouldRejectNegativeElapsedDays() {
+        Planet planet = createEarth();
+        assertThrows(IllegalArgumentException.class, () -> planet.getPosition(-1.0));
+    }
+
+    @Test
+    void getPositionShouldRejectNaNElapsedDays() {
+        Planet planet = createEarth();
+        assertThrows(IllegalArgumentException.class, () -> planet.getPosition(Double.NaN));
+    }
+
+    @Test
+    void getPositionShouldRejectPositiveInfiniteElapsedDays() {
+        Planet planet = createEarth();
+        assertThrows(IllegalArgumentException.class, () -> planet.getPosition(Double.POSITIVE_INFINITY));
+    }
+
+    @Test
+    void getPositionShouldRejectNegativeInfiniteElapsedDays() {
+        Planet planet = createEarth();
+        assertThrows(IllegalArgumentException.class, () -> planet.getPosition(Double.NEGATIVE_INFINITY));
+    }
+
+    @Test
+    void getPositionShouldRejectNegativeElapsedDaysForSun() {
+        Planet sun = createSun();
+        assertThrows(IllegalArgumentException.class, () -> sun.getPosition(-1.0));
+    }
+
+    @Test
+    void getPositionShouldRejectNaNElapsedDaysForSun() {
+        Planet sun = createSun();
+        assertThrows(IllegalArgumentException.class, () -> sun.getPosition(Double.NaN));
+    }
+
+    @Test
+    void getPositionShouldRejectPositiveInfiniteElapsedDaysForSun() {
+        Planet sun = createSun();
+        assertThrows(IllegalArgumentException.class, () -> sun.getPosition(Double.POSITIVE_INFINITY));
+    }
+
+    @Test
+    void getPositionShouldRejectNegativeInfiniteElapsedDaysForSun() {
+        Planet sun = createSun();
+        assertThrows(IllegalArgumentException.class, () -> sun.getPosition(Double.NEGATIVE_INFINITY));
+    }
+
+    @Test
+    void getPositionShouldAlwaysReturnFiniteCoordinates() {
+        Planet planet = createEarth();
+        for (double day = 0.0; day <= 365.25; day += 0.25) {
+            Position position = planet.getPosition(day);
+            assertTrue(Double.isFinite(position.x()));
+            assertTrue(Double.isFinite(position.y()));
+        }
+    }
+
+    @Test
+    void getPositionShouldRemainStableAfterManyOrbits() {
+        Planet planet = createEarth();
+        Position expected = planet.getPosition(25.0);
+        Position result = planet.getPosition(365.25 * 10000 + 25.0);
+        assertEquals(expected.x(), result.x(), DELTA);
+        assertEquals(expected.y(), result.y(), DELTA);
+    }
+
+    @Test
+    void getPositionShouldReturnConsistentResults() {
+        Planet planet = createEarth();
+        Position expected = planet.getPosition(100.0);
+        for (int i = 0; i < 100; i++) {
+            assertEquals(expected, planet.getPosition(100.0));
+        }
+    }
+
+    @Test
+    void getPositionShouldBeIndependentOfPreviousCalls() {
+        Planet planet = createEarth();
+        Position expected = planet.getPosition(50.0);
+        planet.getPosition(100.0);
+        planet.getPosition(200.0);
+        planet.getPosition(0.0);
+        assertEquals(expected, planet.getPosition(50.0));
+    }
+
+    @Test
+    void getPositionShouldRemainContinuousAroundFullOrbit() {
+        Planet planet = createEarth();
+        Position before = planet.getPosition(365.25 - 1e-6);
+        Position after = planet.getPosition(365.25 + 1e-6);
+        assertEquals(before.x(), after.x(), 1e-5);
+        assertEquals(before.y(), after.y(), 1e-5);
+    }
+
+    @Test
+    void getPositionShouldRemainIndependentOfVisualRadius() {
+        Orbit orbit = createOrbit();
+        Planet first = new Planet("Earth", 8.0, 8.0, orbit, Color.BLUE, PlanetType.TERRESTRIAL, 6371.0, 5.9722e24, 23.9345);
+        Planet second = new Planet("Earth", 80.0, 80.0, orbit, Color.BLUE, PlanetType.TERRESTRIAL, 6371.0, 5.9722e24, 23.9345);
+        assertEquals(first.getPosition(100.0), second.getPosition(100.0));
+    }
 }

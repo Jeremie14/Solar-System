@@ -112,4 +112,14 @@ public class Planet {
     public boolean hasOrbit() {
         return orbit != null;
     }
+
+    public Position getPosition(double elapsedDays) {
+        if (!Double.isFinite(elapsedDays) || elapsedDays < 0.0) {
+            throw new IllegalArgumentException("Elapsed days must be non-negative and finite");
+        }
+        if (!hasOrbit()) {
+            return new Position(0.0, 0.0);
+        }
+        return orbit.getPosition(elapsedDays);
+    }
 }

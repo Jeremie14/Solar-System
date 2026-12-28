@@ -8,9 +8,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SolarSystemTest {
 
-    // ==================================================
-    // NORMAL CASES
-    // ==================================================
 
     @Test
     void constructorShouldInitializeNineCelestialBodies() {
@@ -78,10 +75,6 @@ class SolarSystemTest {
         assertNotNull(solarSystem.getPlanets());
     }
 
-    // ==================================================
-    // EDGE CASES
-    // ==================================================
-
     @Test
     void getPlanetsShouldReturnSunAtFirstIndex() {
         SolarSystem solarSystem = new SolarSystem();
@@ -123,10 +116,6 @@ class SolarSystemTest {
             assertEquals(expected, solarSystem.getPlanets());
         }
     }
-
-    // ==================================================
-    // INVALID OPERATIONS
-    // ==================================================
 
     @Test
     void getPlanetsShouldRejectExternalAddition() {
@@ -174,10 +163,6 @@ class SolarSystemTest {
         assertEquals(9, solarSystem.getPlanets().size());
         assertEquals(planets, solarSystem.getPlanets());
     }
-
-    // ==================================================
-    // STATE ROBUSTNESS
-    // ==================================================
 
     @Test
     void getPlanetsShouldRemainConsistentAcrossManyCalls() {

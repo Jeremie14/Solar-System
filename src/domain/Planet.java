@@ -18,7 +18,29 @@ public class Planet {
     private final double massKg;
     private final double rotationPeriodHours;
 
-    public Planet(String name, double radiusX, double radiusY, Orbit orbit, Color color, PlanetType type, double physicalRadiusKm, double massKg, double rotationPeriodHours) {
+    public Planet(String name, double radiusX, double radiusY, Orbit orbit, Color color,
+                  PlanetType type, double physicalRadiusKm, double massKg, double rotationPeriodHours) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Planet name must not be null or blank");
+        }
+        if (color == null) {
+            throw new IllegalArgumentException("Planet color must not be null");
+        }
+        if (type == null) {
+            throw new IllegalArgumentException("Planet type must not be null");
+        }
+        if (type != PlanetType.STAR && orbit == null) {
+            throw new IllegalArgumentException("A planet must have an orbit");
+        }
+        if (!Double.isFinite(rotationPeriodHours) || rotationPeriodHours == 0.0) {
+            throw new IllegalArgumentException("Rotation period must be finite and non-zero");
+        }
+
+        validatePositiveFinite(radiusX, "Radius X");
+        validatePositiveFinite(radiusY, "Radius Y");
+        validatePositiveFinite(physicalRadiusKm, "Physical radius");
+        validatePositiveFinite(massKg, "Mass");
+
         this.name = name;
         this.radiusX = radiusX;
         this.radiusY = radiusY;
@@ -28,6 +50,12 @@ public class Planet {
         this.physicalRadiusKm = physicalRadiusKm;
         this.massKg = massKg;
         this.rotationPeriodHours = rotationPeriodHours;
+    }
+
+    private static void validatePositiveFinite(double value, String parameterName) {
+        if (!Double.isFinite(value) || value <= 0.0) {
+            throw new IllegalArgumentException(parameterName + " must be positive and finite");
+        }
     }
 
     public String getName() {

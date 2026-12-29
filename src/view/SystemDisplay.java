@@ -5,6 +5,8 @@ import domain.Position;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class SystemDisplay extends JPanel {
 
@@ -18,6 +20,15 @@ public class SystemDisplay extends JPanel {
     public SystemDisplay(Controleur controleur) {
         this.controleur = controleur;
         setBackground(Color.BLACK);
+
+        addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent event) {
+                if (SwingUtilities.isLeftMouseButton(event)) {
+                    selectPlanetAt(event.getX(), event.getY());
+                }
+            }
+        });
 
         addMouseWheelListener(event -> {
             zoom.zoomBy(event.getPreciseWheelRotation(), event.getX(), event.getY(), getWidth() / 2.0, getHeight() / 2.0);
@@ -74,18 +85,11 @@ public class SystemDisplay extends JPanel {
 
     private void drawPlanets(Graphics2D g2, double centerX, double centerY, double scale) {
         for (int i = 0; i < controleur.getNumberOfPlanets(); i++) {
-            double sizeX = controleur.getRadiusX(i) * zoom.getZoom();
-            double sizeY = controleur.getRadiusY(i) * zoom.getZoom();
-
-            Position position = controleur.getPlanetPosition(i);
-
-            double planetX = centerX + position.x() * scale;
-            double planetY = centerY - position.y() * scale;
-
-            int width = Math.max(1, (int) Math.round(sizeX));
-            int height = Math.max(1, (int) Math.round(sizeY));
-
-            planetRenderer.drawPlanet(g2, controleur.getName(i), (int) Math.round(planetX), (int) Math.round(planetY), width, height);
+            Ellipse2D.Double bounds = getPlanetBounds(i, centerX, centerY, scale);
+            int width = (int) bounds.width;
+            int height = (int) bounds.height;
+            planetRenderer.drawPlanet(g2, controleur.getName(i),
+                    (int) bounds.x + width / 2, (int) bounds.y + height / 2, width, height);
         }
     }
 
@@ -110,5 +114,38 @@ public class SystemDisplay extends JPanel {
         double scaleY = availableHeight / maxExtent;
 
         return Math.max(0.0, Math.min(1.0, Math.min(scaleX, scaleY)));
+    }
+
+    private Ellipse2D.Double getPlanetBounds(int index) {
+        double centerX = getWidth() / 2.0 + zoom.getOffsetX();
+        double centerY = getHeight() / 2.0 + zoom.getOffsetY();
+        return getPlanetBounds(index, centerX, centerY, calculateScale() * zoom.getZoom());
+    }
+
+    private Ellipse2D.Double getPlanetBounds(int index, double centerX, double centerY, double scale) {
+        double zoomFactor = zoom.getZoom();
+        Position position = controleur.getPlanetPosition(index);
+        int planetX = (int) Math.round(centerX + position.x() * scale);
+        int planetY = (int) Math.round(centerY - position.y() * scale);
+        int width = Math.max(1, (int) Math.round(controleur.getRadiusX(index) * zoomFactor));
+        int height = Math.max(1, (int) Math.round(controleur.getRadiusY(index) * zoomFactor));
+
+        return new Ellipse2D.Double(planetX - width / 2, planetY - height / 2, width, height);
+    }
+
+    private void selectPlanetAt(double mouseX, double mouseY) {
+        for (int i = controleur.getNumberOfPlanets() - 1; i >= 0; i--) {
+            if (!controleur.hasOrbit(i)) {
+                continue;
+            }
+
+            Ellipse2D.Double bounds = getPlanetBounds(i);
+            if (bounds.contains(mouseX, mouseY)) {
+                var previous = controleur.getSelectedPlanet();
+                controleur.selectPlanet(controleur.getPlanets().get(i));
+                firePropertyChange("selectedPlanet", previous, controleur.getSelectedPlanet());
+                return;
+            }
+        }
     }
 }

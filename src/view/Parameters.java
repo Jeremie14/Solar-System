@@ -476,7 +476,7 @@ public class Parameters extends JPanel {
         elapsedTime.setText(String.format(Locale.US, "%,d Earth days", (long) controleur.getElapsedDays()));
     }
 
-    private void updateSelectedPlanet() {
+    public void updateSelectedPlanet() {
         Planet planet = controleur.getSelectedPlanet();
 
         if (planet == null) {

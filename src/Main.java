@@ -33,6 +33,7 @@ public class Main {
 
             SystemDisplay systemDisplay = new SystemDisplay(controleur);
             Parameters parameters = new Parameters(controleur, systemDisplay::resetCamera);
+            systemDisplay.addPropertyChangeListener("selectedPlanet", event -> parameters.updateSelectedPlanet());
             SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay, parameters);
 
             systemDisplay.setMinimumSize(MIN_DISPLAY_SIZE);

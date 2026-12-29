@@ -20,7 +20,7 @@ public class SystemDisplay extends JPanel {
         setBackground(Color.BLACK);
 
         addMouseWheelListener(event -> {
-            zoom.zoomBy(event.getPreciseWheelRotation());
+            zoom.zoomBy(event.getPreciseWheelRotation(), event.getX(), event.getY(), getWidth() / 2.0, getHeight() / 2.0);
             repaint();
         });
     }
@@ -33,11 +33,13 @@ public class SystemDisplay extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
+
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-        double centerX = getWidth() / 2.0;
-        double centerY = getHeight() / 2.0;
+        double centerX = getWidth() / 2.0 + zoom.getOffsetX();
+        double centerY = getHeight() / 2.0 + zoom.getOffsetY();
+
         double scale = calculateScale() * zoom.getZoom();
 
         drawOrbits(g2, centerX, centerY, scale);
@@ -76,6 +78,7 @@ public class SystemDisplay extends JPanel {
             double sizeY = controleur.getRadiusY(i) * zoom.getZoom();
 
             Position position = controleur.getPlanetPosition(i);
+
             double planetX = centerX + position.x() * scale;
             double planetY = centerY - position.y() * scale;
 

@@ -7,6 +7,7 @@ import java.awt.*;
 import java.awt.geom.Ellipse2D;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.MouseMotionAdapter;
 
 public class SystemDisplay extends JPanel {
 
@@ -17,15 +18,54 @@ public class SystemDisplay extends JPanel {
     private final PlanetRenderer planetRenderer = new PlanetRenderer();
     private final Zoom zoom = new Zoom();
 
+    private int lastMouseX;
+    private int lastMouseY;
+    private boolean isPanning = false;
+
     public SystemDisplay(Controleur controleur) {
         this.controleur = controleur;
         setBackground(Color.BLACK);
+
+        addMouseMotionListener(new MouseMotionAdapter() {
+            @Override
+            public void mouseDragged(MouseEvent event) {
+                if (!isPanning) {
+                    return;
+                }
+
+                int deltaX = event.getX() - lastMouseX;
+                int deltaY = event.getY() - lastMouseY;
+
+                zoom.pan(deltaX, deltaY);
+
+                lastMouseX = event.getX();
+                lastMouseY = event.getY();
+
+                repaint();
+            }
+        });
 
         addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent event) {
                 if (SwingUtilities.isLeftMouseButton(event)) {
                     selectPlanetAt(event.getX(), event.getY());
+                }
+            }
+
+            @Override
+            public void mousePressed(MouseEvent event) {
+                if (SwingUtilities.isRightMouseButton(event)) {
+                    lastMouseX = event.getX();
+                    lastMouseY = event.getY();
+                    isPanning = true;
+                }
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent event) {
+                if (SwingUtilities.isRightMouseButton(event)) {
+                    isPanning = false;
                 }
             }
         });

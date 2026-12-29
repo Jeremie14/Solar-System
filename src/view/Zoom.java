@@ -45,4 +45,9 @@ public class Zoom {
         offsetX = 0.0;
         offsetY = 0.0;
     }
+
+    public void pan(double deltaX, double deltaY) {
+        offsetX += deltaX;
+        offsetY += deltaY;
+    }
 }

@@ -78,8 +78,11 @@ public class Parameters extends JPanel {
 
     private final JProgressBar orbitProgress = new JProgressBar(0, 100 * PROGRESS_SCALE);
 
-    public Parameters(Controleur controleur) {
+    private final Runnable resetZoomAction;
+
+    public Parameters(Controleur controleur, Runnable resetZoomAction) {
         this.controleur = controleur;
+        this.resetZoomAction = resetZoomAction;
 
         setBackground(PANEL_BACKGROUND);
         setPreferredSize(new Dimension(PANEL_WIDTH, PANEL_HEIGHT));
@@ -138,6 +141,7 @@ public class Parameters extends JPanel {
         JButton startButton = createButton("Start", PRIMARY_BUTTON, PRIMARY_HOVER);
         JButton stopButton = createButton("Stop", SECONDARY_BUTTON, SECONDARY_HOVER);
         JButton restartButton = createButton("Restart", SECONDARY_BUTTON, SECONDARY_HOVER);
+        JButton resetCameraButton = createButton("Reset Camera", SECONDARY_BUTTON, SECONDARY_HOVER);
 
         startButton.addActionListener(e -> controleur.startSimulation());
         stopButton.addActionListener(e -> controleur.stopSimulation());
@@ -146,13 +150,19 @@ public class Parameters extends JPanel {
             updateElapsedTime();
             updatePlanetInformation();
         });
+        resetCameraButton.addActionListener(e -> resetZoomAction.run());
 
         JPanel buttons = createTransparentPanel(new GridLayout(1, 3, ROW_GAP, 0));
         buttons.add(startButton);
         buttons.add(stopButton);
         buttons.add(restartButton);
 
+        JPanel cameraButtons = createTransparentPanel(new GridLayout(1, 1));
+        cameraButtons.add(resetCameraButton);
+
         section.add(buttons);
+        section.add(Box.createVerticalStrut(ROW_GAP));
+        section.add(cameraButtons);
 
         return section;
     }

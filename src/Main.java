@@ -31,8 +31,8 @@ public class Main {
             window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
             window.setLayout(new BorderLayout());
 
-            Parameters parameters = new Parameters(controleur);
             SystemDisplay systemDisplay = new SystemDisplay(controleur);
+            Parameters parameters = new Parameters(controleur, systemDisplay::resetCamera);
             SimulationTimer simulationTimer = new SimulationTimer(controleur, systemDisplay, parameters);
 
             systemDisplay.setMinimumSize(MIN_DISPLAY_SIZE);

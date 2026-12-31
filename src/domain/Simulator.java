@@ -1,5 +1,7 @@
 package domain;
 
+import domain.engine.SimulationEngine;
+
 public class Simulator {
 
     private static final int MIN_ACCELERATION = 1;
@@ -8,6 +10,8 @@ public class Simulator {
     private double elapsedDays;
     private int acceleration;
     private boolean running;
+
+    private SimulationEngine simulationEngine;
 
     public Simulator() {
         this.elapsedDays = 0.0;
@@ -70,5 +74,9 @@ public class Simulator {
 
     public boolean isRunning() {
         return running;
+    }
+
+    public void setSimulationMode(SimulationMode mode){
+
     }
 }

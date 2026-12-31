@@ -119,6 +119,13 @@ public class Parameters extends JPanel {
     private JPanel createSimulationSection() {
         JPanel section = createSection("Simulation controls");
 
+        JLabel modeLabel = createLabel("Simulation mode", LABEL_FONT, SECONDARY_TEXT);
+        modeLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        section.add(modeLabel);
+        section.add(Box.createVerticalStrut(ROW_GAP));
+        section.add(createSimulationModeSelector());
+        section.add(Box.createVerticalStrut(SECTION_GAP));
+
         addIndicator(section, "Elapsed time", elapsedTime);
 
         JComboBox<Integer> acceleration = createAccelerationComboBox();
@@ -165,6 +172,64 @@ public class Parameters extends JPanel {
         section.add(cameraButtons);
 
         return section;
+    }
+
+    private JPanel createSimulationModeSelector() {
+        JPanel panel = new RoundedPanel(PANEL_BACKGROUND);
+        panel.setLayout(new GridLayout(1, 2, 4, 0));
+        panel.setBorder(new EmptyBorder(4, 4, 4, 4));
+        panel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, BUTTON_HEIGHT + 8));
+
+        JToggleButton standardButton = createModeButton("Standard");
+        JToggleButton experimentalButton = createModeButton("Experimental");
+
+        ButtonGroup modeGroup = new ButtonGroup();
+        modeGroup.add(standardButton);
+        modeGroup.add(experimentalButton);
+        standardButton.setSelected(true);
+
+        panel.add(standardButton);
+        panel.add(experimentalButton);
+
+        return panel;
+    }
+
+    private JToggleButton createModeButton(String text) {
+        JToggleButton button = new JToggleButton(text) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                if (isSelected() || getModel().isRollover()) {
+                    g2.setColor(isSelected() ? SECONDARY_BUTTON : FIELD_BACKGROUND);
+                    g2.fillRoundRect(0, 0, getWidth(), getHeight(), CORNER_RADIUS, CORNER_RADIUS);
+                }
+                g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+                g2.setFont(getFont());
+                g2.setColor(isSelected() || getModel().isRollover() ? PRIMARY_TEXT : SECONDARY_TEXT);
+                FontMetrics metrics = g2.getFontMetrics();
+                int x = (getWidth() - metrics.stringWidth(getText())) / 2;
+                int y = (getHeight() - metrics.getHeight()) / 2 + metrics.getAscent();
+                g2.drawString(getText(), x, y);
+                if (hasFocus()) {
+                    g2.fillRoundRect(x, y + 3, metrics.stringWidth(getText()), 2, 2, 2);
+                }
+                g2.dispose();
+            }
+        };
+
+        button.setFont(BUTTON_FONT);
+        button.setBorder(new EmptyBorder(0, 8, 0, 8));
+        button.setBorderPainted(false);
+        button.setFocusPainted(false);
+        button.setContentAreaFilled(false);
+        button.setOpaque(false);
+        button.setRolloverEnabled(true);
+        button.setPreferredSize(new Dimension(0, BUTTON_HEIGHT));
+        button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+
+        return button;
     }
 
     private JPanel createPlanetSelectionSection() {
